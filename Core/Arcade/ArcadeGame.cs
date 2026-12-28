@@ -71,8 +71,11 @@ public readonly record struct ArcadeInput(
 /// what calls <see cref="IArcadeGame.ApplyPauseOption"/> with it. The browsed value is the host's and is dropped
 /// when the menu closes; <paramref name="Selected"/> stays the game's own current value. False (every other
 /// row): a step applies at once and ✕ cycles.</param>
+/// <param name="IsToggle">True for a two-choice off/on row (<paramref name="Choices"/> = OFF, ON): the menu draws it
+/// as its label and a checkbox, ticked when <paramref name="Selected"/> is 1, instead of a chevroned choice.
+/// Input is unchanged — ✕ flips it, d-pad left/right set off/on.</param>
 public sealed record ArcadePauseOption(string Key, string Label, string[] Choices, int Selected,
-                                       bool StartsOnConfirm = false);
+                                       bool StartsOnConfirm = false, bool IsToggle = false);
 
 /// <summary>One bullet on a game's how-to-play card: a line of text and, optionally, a small drawing beside
 /// it.

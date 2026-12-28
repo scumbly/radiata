@@ -135,8 +135,8 @@ internal static class HelpTextJa
             "編集モード（ホイール内、コントローラーのみで操作）",
         ["edit stick click move add delete reorder undo redo picker installed game full capacity 12 limit thickness"] =
             "編集 スティック 押し込み 移動 追加 削除 並べ替え 元に戻す やり直し 選択 インストール済みゲーム 上限 12 太さ",
-        ["**Add:** **{triangle}** opens the category→type **Add picker** ({cross} drills in, {circle} backs out). **Installed Game** opens the [[game-grid|Game Grid]] to pick a game, then returns to edit carrying the slice. Other types drop a slice immediately; free-text types (raw URL / keypress) land as placeholders you finish in Settings."] =
-            "**追加:** **{triangle}** でカテゴリー→種類の **追加ピッカー** が開きます（{cross} で進み、{circle} で戻ります）。**インストール済みゲーム** を選ぶと [[game-grid|ゲームグリッド]] が開き、ゲームを選ぶとスライスを持って編集画面に戻ります。ほかの種類はすぐにスライスが追加され、自由入力の種類（URL 直接指定やキー入力）はプレースホルダーとして追加されるので、設定で仕上げてください。",
+        ["**Add:** **{triangle}** opens the category→type **Add picker** ({cross} drills in, {circle} backs out). **Installed Game** opens the [[game-grid|Game Grid]] to pick a game, then returns to edit carrying the slice. Other types drop a slice immediately."] =
+            "**追加:** **{triangle}** でカテゴリー→種類の **追加ピッカー** が開きます（{cross} で進み、{circle} で戻ります）。**インストール済みゲーム** を選ぶと [[game-grid|ゲームグリッド]] が開き、ゲームを選ぶとスライスを持って編集画面に戻ります。ほかの種類はすぐにスライスが追加されます。",
 
         // ── topic:empty-wheel ──
         ["Single-wheel mode"] =
@@ -177,8 +177,8 @@ internal static class HelpTextJa
             "ゲームグリッドの基本",
         ["game grid browser launch navigate filter storefront chips footer add wheel pick mode installed assign favorite"] =
             "game grid ゲーム一覧 ブラウザー 起動 移動 絞り込み ストア チップ フッター 追加 ホイール 選択モード インストール済み 割り当て お気に入り",
-        ["The Game Grid is a controller-scrollable view of every installed game across your storefronts, sorted **most-recently-launched first**, favorites pinned on top. The button controls are spelled out along the bottom of the grid."] =
-            "ゲームグリッドは、各ストアにインストール済みのすべてのゲームをコントローラーでスクロールできる一覧です。**最近起動した順**に並び、お気に入りが上部に固定されます。ボタン操作はグリッド下部に明示されています。",
+        ["The Game Grid is a controller-scrollable view of every installed game across your storefronts, sorted **most-recently-launched first**, favorites pinned on top."] =
+            "ゲームグリッドは、各ストアにインストール済みのすべてのゲームをコントローラーでスクロールできる一覧です。**最近起動した順**に並び、お気に入りが上部に固定されます。",
         ["**D-Pad / arrow keys** or the **left stick** move the selection."] =
             "**D-Pad ／方向キー**または**左スティック**で選択を移動します。",
         ["**{cross} / Enter** or a mouse double-click - launch the selected game. **{circle} / Esc** - close the grid."] =
@@ -203,8 +203,6 @@ internal static class HelpTextJa
             "カバー画像 ロゴ 切り替え select start share options steamgriddb sgdb ドット 進行表示 単色",
         ["**Start** (Options/Menu) - **cycle the logo overlay** and save it: default logo → up to 2 SteamGridDB alternates → **off** (raw cover) → wrap. A game with no logo art uses its centered title text."] =
             "**Start**（Options/Menu）: **重ねて表示するロゴを順に切り替えて**保存します。既定のロゴ → SteamGridDB の代替ロゴ最大 2 点 → **オフ**（カバーのみ）→ 最初に戻る。ロゴ画像がないゲームは中央にタイトル文字を表示します。",
-        ["**Art is fetched once and kept on disk**, so the grid opens instantly and offline after that. A big library fills in over the first few seconds of browsing. Reopen the grid and the stragglers should be there."] =
-            "**アートは一度取得するとディスクに保存されます。** そのため 2 回目以降は一覧が瞬時に、しかもオフラインでも開きます。大きなライブラリは、閲覧を始めてから数秒かけて埋まっていきます。一覧を開き直せば、残っていた分もそろっているはずです。",
         ["**A game with no art found is re-checked every couple of weeks** on its own, since art gets added over time. To recheck now, use **Retry Missing Game Art** ([[game-grid-options|Advanced ▸ Game Grid]])."] =
             "**アートが見つからなかったゲームは数週間ごとに自動で再確認されます。** アートは時間とともに追加されていくためです。今すぐ確認するには **不足しているゲームアートを再取得** （[[game-grid-options|詳細 ▸ ゲームグリッド]]）を使ってください。",
 
@@ -257,20 +255,14 @@ internal static class HelpTextJa
             "アーケード: Connate",
         ["connate arcade merge merging numbers number cluster pile rim ring colors colours families bomb charge fire slam hold orb doubling garbage junk block break sweep shot clock timer deadline combo stage stages unlock unlocked start starting pause menu board clear boss crystal new best"] =
             "connate アーケード 合体 マージ 数字 数 かたまり 山 縁 リング 色 系統 爆弾 ボム チャージ 発射 スラム 長押し オーブ 倍 ガベージ ブロック 壊す 一掃 制限時間 タイマー コンボ ステージ 解放 開始 スタート ポーズメニュー ボードクリア ボス クリスタル ベスト更新",
-        ["**Connate**: Your craft rides the rim around a cluster of orbs and garbage blocks. Shoot orbs to merge the numbers before the pile grows past the inner ring. Tap **{cross}** to fire your held number into the cluster. Hold it for half a second, until a ring flashes at the orb, then release for a hard slam that shoves the pile; holding longer adds nothing. Star and Star-Gap pieces merge to make orbs of 3, and matching numbers from 3 up combines their values. Only **matching colors** merge, although mixed-color orbs can be created by matching stars and gaps of opposite colors; these merge with either color or with other mixed-color orbs. Combos charge up a bomb you can fire. Bomb high-value orbs to collect them to your score. If the pile stays pressed past the inner ring for too long, your run ends."] =
-            "**Connate** — あなたの機体は、オーブとガベージブロックのかたまりの周囲の縁を走ります。山が内側のリングを越える前に、オーブを撃って数字をつなげましょう。**{cross}** を押すと、手持ちの数字をかたまりへ撃ち込みます。0.5 秒長押ししてオーブにリングが光ったら、離すと山を押しのける強力なスラムになります。それ以上長押ししても変わりません。スターとスターギャップのピースは合体して 3 のオーブになり、3 以上は同じ数字どうしで値が合算されます。つながるのは**同じ色**だけですが、反対色のスターとギャップを合わせると混色のオーブができます。混色のオーブはどちらの色とも、ほかの混色のオーブともつながります。コンボを重ねると、撃てるボムがたまります。高い値のオーブをボムで撃つと、スコアに加算されます。山が内側のリングを越えたまま長く続くと、プレイは終了です。",
+        ["**Connate**: Shoot orbs to merge the numbers before the pile grows past the inner ring. Tap **{cross}** to fire your held number into the cluster. Hold it for half a second, until a ring flashes at the orb, then release for a hard slam. Star and Star-Gap pieces merge to make orbs of 3, and matching numbers from 3 up combines their values. Only **matching colors** merge, although mixed-color orbs can be created by matching stars and gaps of opposite colors; these merge with either color or with other mixed-color orbs. Combos charge up a bomb you can fire. Bomb high-value orbs to collect them to your score. If the pile stays pressed past the inner ring for too long, your run ends."] =
+            "**Connate** — 山が内側のリングを越える前に、オーブを撃って数字をつなげましょう。**{cross}** を押すと、手持ちの数字をかたまりへ撃ち込みます。0.5 秒長押ししてオーブにリングが光ったら、離すと強力なスラムになります。スターとスターギャップのピースは合体して 3 のオーブになり、3 以上は同じ数字どうしで値が合算されます。つながるのは**同じ色**だけですが、反対色のスターとギャップを合わせると混色のオーブができます。混色のオーブはどちらの色とも、ほかの混色のオーブともつながります。コンボを重ねると、撃てるボムがたまります。高い値のオーブをボムで撃つと、スコアに加算されます。山が内側のリングを越えたまま長く続くと、プレイは終了です。",
         ["**Garbage**: blocks of junk join the cluster as the run goes on, and they never merge. A merge that touches one breaks it, and breaking garbage counts toward your combo. A bomb that hits an orb sweeps away all of it at once."] =
             "**ガベージ** — ガベージブロックはプレイが進むにつれてかたまりに加わり、合体することはありません。ブロックに触れている合体が起きるとそのブロックが壊れ、壊したガベージはコンボに数えられます。オーブに当たったボムは、ガベージをすべて一度に一掃します。",
-        ["**The shot clock**: wait too long and the orb in your craft fires itself. A sweep closes around it through the final stretch of the countdown. Keep **{cross}** held with a full charge when the clock runs out and that shot is a slam."] =
-            "**撃つまでの制限時間** — 待ちすぎると、機体のオーブが自動で発射されます。カウントダウンの最後の区間では、オーブの周りに扇形が閉じていきます。時間切れのときに **{cross}** をチャージ満タンで押し続けていると、その一発はスラムになります。",
         ["**Stages**: the pace follows your score, up to stage 20. Each time your collected total crosses a stage line (100, 250, 450, and on up to 10,000), the shot clock gets shorter, garbage arrives sooner, and a bomb takes more combo charge to fill, up to a cap. The current stage is shown under the score, and a banner announces each new one. Passing your best score partway through a run shouts NEW BEST."] =
             "**ステージ** — 進行ペースはスコアに応じて変わり、最大はステージ 20 です。回収した合計がステージのライン（100、250、450、以降 10,000 まで）を超えるたびに、撃つまでの制限時間が短くなり、ガベージの出現が早まり、ボムを満タンにするのに必要なコンボのチャージが増えます（上限あり）。現在のステージはスコアの下に表示され、新しいステージに入るたびにバナーで知らされます。プレイの途中で自己ベストを超えると「ベスト更新」が表示されます。",
-        ["**Unlocked starts**: the first time a run reaches stage 5, 10, 15 or 20, that start is unlocked quietly, with no card. Once anything above stage 1 is unlocked, the pause menu shows **START AT STAGE** after RADIAL CONTROLS, cycling 1 and each start you have unlocked. Choosing a stage begins a new run there (if one is in progress you are asked first, as with Reset) with exactly that stage's score and pace, and that score counts toward your best. Reset and **AGAIN** always start at stage 1."] =
-            "**解放されるスタート** — 1 回のプレイでステージ 5、10、15、20 に初めて到達すると、そのスタートがカードなしで静かに解放されます。ステージ 1 より上が解放されると、ポーズメニューのラジアル操作の次に **ステージから開始** の行が表示され、ステージ 1 と解放済みのスタートを順に切り替えられます。ステージを選ぶと、そこから新しいプレイが始まります（プレイ中の場合は、リセットのときと同じように先に確認されます）。そのステージちょうどのスコアとペースで始まり、そのスコアは自己ベストに数えられます。リセットと **もう一度** は、いつもステージ 1 から始まります。",
-        ["**Earned bombs wait for your shot**: a bomb you earn does not replace the orb in your craft. It loads after that orb has fired, flies in from the charge meter, and the next orb waits behind it. The preview beside the score shows a bomb while one is waiting."] =
-            "**獲得したボムは次のショットを待つ** — 獲得したボムは、機体にあるオーブと入れ替わりません。そのオーブを撃ったあとに装填され、チャージメーターから飛んできて、次のオーブはその後ろで待ちます。ボムが待機している間は、スコアの横のプレビューにボムが表示されます。",
-        ["**Clearing the board**: empty the field of every orb and garbage block and a boss block drops in. You earn one more bomb (three in all at most), the orb in your craft shatters into a bomb, and only bombs can fire until the block is broken. The shot clock, garbage and stage changes all wait. Each bomb that hits pays a share of your score so far and cracks the block, and the last one breaks it. Play resumes with your next orb and a fresh garbage block, and any stage you earned is announced then."] =
-            "**ボードクリア** — フィールドからオーブとガベージブロックをすべて消すと、ボスブロックが落ちてきます。ボムが 1 つ増え（合計で最大 3 つ）、機体のオーブが砕けてボムになり、ブロックが壊れるまで発射できるのはボムだけです。撃つまでの制限時間、ガベージ、ステージの変化はすべて止まります。当たったボムは、それまでのスコアの一部を加算してブロックにひびを入れ、最後の 1 発で壊れます。次のオーブと新しいガベージブロックでプレイが再開し、獲得したステージはそのときに知らされます。",
+        ["**Unlocked starts**: the first time a run reaches stage 5, 10, 15 or 20, that start is unlocked."] =
+            "**解放されるスタート** — 1 回のプレイでステージ 5、10、15、20 に初めて到達すると、そのスタートが解放されます。",
 
         // ── topic:arcade-petalpop ──
         ["Arcade: Petalpop"] =
@@ -329,8 +321,8 @@ internal static class HelpTextJa
             "**アプリのディープリンク**: `steam://open/bigpicture`、`discord://discord.com/channels/…`、`com.epicgames.launcher://apps/…`、`spotify:playlist:…` など、インストール済みアプリがプロトコルを登録しているものすべて。",
         ["**Windows pages** - `ms-settings:display` opens that Settings page."] =
             "**Windows の設定ページ**: `ms-settings:display` はその設定ページを開きます。",
-        ["The value must be a complete, absolute URI. A bare `twitch.tv/...` won't launch - include the `https://`."] =
-            "値は完全な絶対 URI である必要があります。`twitch.tv/...` だけでは起動しません。`https://` を含めてください。",
+        ["The value must be a complete, absolute URI. For example a bare `twitch.tv/...` URL won't open without the `https://`."] =
+            "値は完全な絶対 URI である必要があります。たとえば `twitch.tv/...` だけの URL は、`https://` がないと開きません。",
         ["Game-launch URIs (`steam://rungameid/…`) work here too, but the **Installed Game** slice type builds them for you, which is easier."] =
             "ゲーム起動用の URI（`steam://rungameid/…`）もここで使えますが、**インストール済みゲーム** セクター種別が自動で組み立ててくれるため、そちらの方が簡単です。",
 
@@ -347,18 +339,16 @@ internal static class HelpTextJa
             "**修飾キー:** `Ctrl`、`Alt`、`Shift`、`Win`。",
         ["**Keys:** letters and digits; `F1`-`F12`; `Enter`, `Esc`, `Tab`, `Space`, `Backspace`, `Del`, `Insert`; `Home`, `End`, `PgUp`, `PgDn`; the arrows `Up` `Down` `Left` `Right`; `PrintScreen`, `Pause`; `Backtick` and `Slash`; and the **media keys** `VolUp`, `VolDown`, `Mute`, `PlayPause`, `Next`, `Prev`, `Stop` - media keys work on their own, no modifier needed."] =
             "**キー:** 英字と数字、`F1`-`F12`、`Enter`、`Esc`、`Tab`、`Space`、`Backspace`、`Del`、`Insert`、`Home`、`End`、`PgUp`、`PgDn`、矢印の `Up` `Down` `Left` `Right`、`PrintScreen`、`Pause`、`Backtick` と `Slash`、および**メディアキー** `VolUp`、`VolDown`、`Mute`、`PlayPause`、`Next`、`Prev`、`Stop`。メディアキーは修飾キーなしで単独で動作します。",
-        ["The combo is sent as real keystrokes. One thing can block it: an app running **as administrator** won't accept keystrokes from Radiata. This is a Windows limitation."] =
-            "組み合わせは実際のキー入力として送られます。妨げになるものが 1 つだけあります。**管理者として**実行中のアプリは Radiata からのキー入力を受け付けません。これは Windows の制限です。",
+        ["The combo is sent as real keystrokes. Note that an app running **as administrator** won't accept keystrokes from Radiata."] =
+            "組み合わせは実際のキー入力として送られます。**管理者として**実行中のアプリは Radiata からのキー入力を受け付けないので注意してください。",
 
         // ── topic:discord-setup ──
         ["Discord voice-channel setup"] =
             "Discord のボイスチャンネルの設定",
         ["discord credentials client id secret oauth voice join leave mute deafen keybind"] =
             "discord 資格情報 client id シークレット oauth ボイス 参加 退出 ミュート スピーカーミュート キー割り当て",
-        ["**Launch Discord** works out of the box. **Join/Leave Voice Channel**, **Deafen** and **Mute Me** talk to Discord directly, so those three need your own free Discord application credentials. Until they exist the slice editor shows a **Configure Discord Integration** button, and the same wizard sits in **Settings ▸ Advanced**; firing one of those slices from the wheel opens it too, rather than doing nothing."] =
-            "**Discord を起動**はそのまま使えます。**ボイスチャンネルに参加・退出**、**スピーカーミュート**、**自分をミュート**は Discord と直接やり取りするため、この 3 つには自分の無料の Discord アプリケーション認証情報が必要です。認証情報がない間、スライスエディターには **Discord 連携を設定**ボタンが表示され、同じウィザードが**設定 ▸ 詳細**にもあります。これらのスライスをホイールから実行した場合も、何も起こらないのではなくそのウィザードが開きます。",
-        ["**Deafen** and **Mute Me** toggle Discord's own switches - the same ones the headphone and microphone buttons at the bottom-left of Discord flip - and they work while a game has focus. No keybind to set up, and the game never sees a keystroke."] =
-            "**スピーカーミュート**と**自分をミュート**は Discord 自体のスイッチを切り替えます。Discord の左下にあるヘッドホンとマイクのボタンが動かすのと同じものです。ゲームにフォーカスがある状態でも動作します。キー割り当ての設定は不要で、ゲームがキー入力を見ることもありません。",
+        ["**Launch Discord** works out of the box. **Join/Leave Voice Channel**, **Deafen** and **Mute Me** talk to Discord directly, so those three need your own free Discord application credentials. Until they exist the slice editor shows a **Configure Discord Integration** button. You can also open it from **Settings ▸ Advanced**."] =
+            "**Discord を起動**はそのまま使えます。**ボイスチャンネルに参加・退出**、**スピーカーミュート**、**自分をミュート**は Discord と直接やり取りするため、この 3 つには自分の無料の Discord アプリケーション認証情報が必要です。認証情報がない間、スライスエディターには **Discord 連携を設定**ボタンが表示されます。**設定 ▸ 詳細**からも開けます。",
         ["To get the **channel link**: in Discord, right-click the voice channel → **Copy Link**, and paste it into the slice's **Discord URL** field (Radiata normalizes it to the `discord://` form)."] =
             "**チャンネルのリンク** を取得するには、Discord でボイスチャンネルを右クリックして **Copy Link**（リンクをコピー）を選び、項目の **Discord URL** 欄に貼り付けてください（Radiata が `discord://` 形式に整えます）。",
 
@@ -367,10 +357,10 @@ internal static class HelpTextJa
             "Steam のボイスチャット",
         ["steam chat friends voice mic mute push to talk hotkey open limits deafen join leave"] =
             "steam チャット フレンズ ボイス 音声 マイク ミュート プッシュトゥトーク ホットキー 開く 制限 スピーカーミュート 参加 退出",
-        ["The **Steam Chat** group does everything Steam allows a third-party app to do, which is less than Discord allows. Discord provides a local control channel that Radiata's Join/Leave slice uses; **Steam provides none**. What you can do:"] =
-            "**Steam チャット**のグループは、Steam がサードパーティ製アプリに許している操作をすべて行えますが、それは Discord が許している範囲より狭いものです。Discord には Radiata の参加・退出スライスが使うローカルの制御チャンネルがありますが、**Steam にはありません**。できるのは次のとおりです。",
-        ["**Open Steam Chat** - opens Steam's **Friends & Chat** window. Join a group's voice channel from there. Steam gives another app no way to join, leave or switch voice channels, and has no mute-incoming-voice control at all."] =
-            "**Steam チャットを開く** — Steam の**フレンドとチャット**のウィンドウを開きます。グループのボイスチャンネルへはそこから参加できます。Steam は他のアプリにボイスチャンネルへの参加・退出・切り替えの手段を一切提供しておらず、受信音声をミュートする機能もまったくありません。",
+        ["The **Steam Chat** group does everything Steam allows us to do, which is a lot less than Discord, unfortunately. Discord provides a local control channel that Radiata's Join/Leave slice uses; **Steam provides none**. What you can do:"] =
+            "**Steam チャット**のグループは、Steam が許している操作をすべて行えますが、残念ながら Discord よりはるかに限られています。Discord には Radiata の参加・退出スライスが使うローカルの制御チャンネルがありますが、**Steam にはありません**。できるのは次のとおりです。",
+        ["**Open Steam Chat** - opens Steam's **Friends & Chat** window. Join a group's voice channel from there."] =
+            "**Steam チャットを開く** — Steam の**フレンドとチャット**のウィンドウを開きます。グループのボイスチャンネルへはそこから参加できます。",
         ["**Mic Mute** - in the group, and the same slice as System ▸ Audio. It mutes your **Windows microphone**, which is what Steam transmits from, so the others can't hear you. Every other app loses the mic as well, since Steam exposes no app-scoped mute. Live Muted/Unmuted state shows in the hub."] =
             "**マイクをミュート** — このグループにあり、システム ▸ オーディオのスライスと同じものです。Steam が送信元にしている **Windows のマイク**をミュートするので、相手には聞こえなくなります。Steam にはアプリ単位のミュートがないため、他のすべてのアプリもマイクを失います。ミュート／解除の状態は中央にリアルタイムで表示されます。",
         ["For full voice control from a slice - join, leave, mute, deafen - Discord remains the best-supported option; see [[discord-setup|Discord voice-channel setup]]."] =
@@ -383,8 +373,8 @@ internal static class HelpTextJa
             "obs studio websocket 配信 録画 リプレイバッファー シーン ソース ミュート 設定 ポート パスワード",
         ["**OBS Studio** slices - Toggle Streaming, Toggle Recording, Save Replay Buffer, Switch Scene…, Toggle Source Mute… - drive OBS over the **obs-websocket** protocol."] =
             "**OBS Studio** のスライス（Toggle Streaming、Toggle Recording、Save Replay Buffer、Switch Scene…、Toggle Source Mute…）は、**obs-websocket** プロトコルで OBS を操作します。",
-        ["**One-time setup:** in OBS, **Tools ▸ WebSocket Server Settings** ▸ enable the server, then copy its **port** (default `4455`) and **password** into **Settings ▸ Advanced ▸ Integrations ▸ Configure OBS Integration…**. It's one shared setting, and **Test** confirms the connection on the spot. Until it's set up, OBS slices arm as **\"Configure in Settings\"**, and an OBS slice's editor offers the same setup pane."] =
-            "**一度だけの設定:** OBS で**ツール ▸ WebSocket サーバー設定** ▸ サーバーを有効にし、その**ポート**（既定は `4455`）と**パスワード**を**設定 ▸ 詳細 ▸ 連携 ▸ OBS 連携を設定…**にコピーします。設定は 1 つを共有し、**テスト**でその場で接続を確認できます。設定が済むまで OBS のスライスは **「設定で構成」** として選択され、OBS スライスのエディターからも同じ設定パネルを開けます。",
+        ["**One-time setup:** in OBS, **Tools ▸ WebSocket Server Settings** ▸ enable the server, then copy its **port** (default `4455`) and **password** into **Settings ▸ Advanced ▸ Integrations ▸ Configure OBS Integration…**. It's one shared setting, and **Test** confirms the connection on the spot."] =
+            "**一度だけの設定:** OBS で**ツール ▸ WebSocket サーバー設定** ▸ サーバーを有効にし、その**ポート**（既定は `4455`）と**パスワード**を**設定 ▸ 詳細 ▸ 連携 ▸ OBS 連携を設定…**にコピーします。設定は 1 つを共有し、**テスト**でその場で接続を確認できます。",
         ["**Scene** and **audio-source** names on the slice must match OBS exactly."] =
             "項目に入力する **シーン** 名と **音声ソース** 名は、OBS 側の名称と完全に一致していなければなりません。",
         ["**What's supported:** **OBS Studio 28 or later** (the WebSocket server is built in) and **OBS 27 or earlier with the obs-websocket 5.x plugin**. Forks that speak the same protocol (**StreamElements OBS.Live**, for one) work identically. **Streamlabs Desktop does NOT** - it's a different app without obs-websocket."] =
@@ -407,8 +397,8 @@ internal static class HelpTextJa
             "音量ミキサー バランス 方向キー 左 右 ゲーム チャット discord 音楽 spotify ブラウザー デスクトップ 曲 詳細 マイク 入力 alt-tab ウィンドウ切り替え",
         ["**While a wheel is open, D-Pad 🡄 🡆** does one of four things. Pick in the **Settings ▸ Customize ▸ D-Pad 🡄 🡆** section:"] =
             "**ホイールが開いている間、十字キー 🡄 🡆** は次の 4 つのうち 1 つを行います。**設定 ▸ カスタマイズ ▸ 十字キー 🡄 🡆** のセクションで選んでください。",
-        ["**Cycles Windows** (default) - steps through the Alt-Tab switcher, one window per press. The switcher stays up while the wheel is open and lands on the highlighted window when the wheel closes."] =
-            "**ウィンドウを切り替え**（ウィンドウを順に切り替え、既定）: Alt-Tab の切り替え画面を 1 回押すごとに 1 ウィンドウ進めます。切り替え画面はホイールが開いている間は表示されたままで、ホイールを閉じると選択中のウィンドウに切り替わります。",
+        ["**Cycles Windows** (default) - steps through the Alt-Tab switcher, one window per press."] =
+            "**ウィンドウを切り替え**（ウィンドウを順に切り替え、既定）: Alt-Tab の切り替え画面を 1 回押すごとに 1 ウィンドウ進めます。",
         ["**Cycles Desktops** - switches Windows virtual desktops, the same as **Win+Ctrl+🡄 🡆**."] =
             "**デスクトップを切り替える** — Windows の仮想デスクトップを切り替えます。**Win+Ctrl+🡄 🡆** と同じです。",
         ["**Skips Songs** - the same track-skip keys as the Audio slices; each skip flashes a ⏮ / ⏭ icon in the hub."] =
@@ -429,8 +419,8 @@ internal static class HelpTextJa
             "**パッド本体で L4 や R4 を再割り当てしている場合**（L4/R4 + ボタン + 割り当てキーの長押し）、そのパドルは割り当てたボタンを送信するようになり、Radiata からは見えなくなるため、ホイールを開けなくなります。パッド側の再割り当てを解除して元に戻すか、代わりに [[triggers|設定 ▸ カスタマイズ ▸ 呼び出し操作]] でコードを選んでください。",
         ["**Xbox pads over USB or wireless dongle (XInput)** - isolated with the same cloak, presenting a virtual **Xbox 360** pad to the game. If a pad can't be cloaked for any reason, Radiata falls back automatically to **shared-input mode**: the wheel still works, but the game also sees your input while a wheel is up."] =
             "**USB またはワイヤレスドングル経由の Xbox コントローラー（XInput）** — 同じクロークで分離し、ゲームには仮想の **Xbox 360** パッドを提示します。何らかの理由でコントローラーをクロークできない場合、Radiata は自動的に**入力共有モード**に切り替わります。ホイールは引き続き使えますが、ホイールが開いている間もゲームがあなたの入力を見ることになります。",
-        ["**Two or more Xbox pads plugged in at once** - isolation switches off and both pads keep working in shared-input mode, since cloaking would make a second player's controller disappear. Unplug the second pad and isolation comes back on its own."] =
-            "**Xbox コントローラーを 2 台以上同時に接続している場合**: 隠蔽すると 2 人目のコントローラーが消えてしまうため、分離は無効になり、両方のコントローラーが入力共有モードで動作します。2 台目を取り外せば分離は自動的に戻ります。",
+        ["**Two or more Xbox pads plugged in at once** - isolation switches off and both pads keep working in shared-input mode, since cloaking would make a second player's controller disappear."] =
+            "**Xbox コントローラーを 2 台以上同時に接続している場合**: 隠蔽すると 2 人目のコントローラーが消えてしまうため、分離は無効になり、両方のコントローラーが入力共有モードで動作します。",
 
         // ── topic:input-isolation ──
         ["Input isolation (what the drivers do)"] =
@@ -461,8 +451,8 @@ internal static class HelpTextJa
             "パススルーモード（入力の分離をバイパス）",
         ["passthru mode passthrough safe mode bypass input isolation controller interception anticheat valorant vanguard eac battleye exceptions per game automatic capture"] =
             "passthru モード パススルー passthrough セーフモード バイパス 入力 分離 コントローラー 傍受 アンチチート valorant vanguard eac battleye 例外 ゲームごと 自動 キャプチャ",
-        ["Some competitive titles with kernel anticheat (Valorant, Call of Duty, Fortnite, Rainbow Six Siege) could theoretically react to emulated or hidden devices. **Passthru Mode** bypasses [[input-isolation|input isolation]] entirely: Radiata removes its virtual pad and requests release of its own controller blocks. Other tools may still hide or remap the controller. The wheel still works; the trade-off is that input reaches the game while a wheel is open, which is what \"bleed-through\" or \"double input\" means. Don't confuse it with disabling the **wheels** - that keeps the virtual pad in place and only stops summons. Passthru Mode removes the virtual pad altogether."] =
-            "カーネルアンチチートを使う一部の競技タイトル（Valorant、Call of Duty、Fortnite、Rainbow Six Siege）は、理論上はエミュレートされたデバイスや隠されたデバイスに反応する可能性があります。**パススルーモード**は [[input-isolation|入力の分離]] を完全に迂回します。Radiata は仮想パッドを取り除き、自身が設定したコントローラーのブロックの解除を要求します。他のツールが引き続きコントローラーを隠したり再割り当てしたりすることはあります。ホイールは使えますが、引き換えにホイールが開いている間も入力がゲームへ届きます。これが「漏れ」や「二重入力」と呼ばれるものです。**ホイール**を無効にすることと混同しないでください。そちらは仮想パッドをそのままにして呼び出しだけを止めます。パススルーモードは仮想パッド自体を取り除きます。",
+        ["Some competitive titles with kernel anticheat (Valorant, Fortnite, etc) could theoretically react to emulated or hidden devices. **Passthru Mode** bypasses [[input-isolation|input isolation]] entirely. Other tools may still hide or remap the controller. The wheel still works; the trade-off is that input reaches the game while a wheel is open, which is what \"bleed-through\" or \"double input\" means. Don't confuse it with disabling the **wheels** - that keeps the virtual pad in place and only stops summons. Passthru Mode removes the virtual pad altogether."] =
+            "カーネルアンチチートを使う一部の競技タイトル（Valorant、Fortnite など）は、理論上はエミュレートされたデバイスや隠されたデバイスに反応する可能性があります。**パススルーモード**は [[input-isolation|入力の分離]] を完全に迂回します。他のツールが引き続きコントローラーを隠したり再割り当てしたりすることはあります。ホイールは使えますが、引き換えにホイールが開いている間も入力がゲームへ届きます。これが「漏れ」や「二重入力」と呼ばれるものです。**ホイール**を無効にすることと混同しないでください。そちらは仮想パッドをそのままにして呼び出しだけを止めます。パススルーモードは仮想パッド自体を取り除きます。",
         ["**Automatic per-game:** add a game to the **Always use Passthru Mode for** list - from the installed-games dropdown, or **Add Application…** for a specific .exe. Radiata enters Passthru Mode while it runs and restores capture on exit; the tray shows \"(auto: <game>)\"."] =
             "**ゲームごとの自動切り替え:** **常にパススルーモードを使うゲーム**の一覧にゲームを追加します。インストール済みゲームのドロップダウンから、または特定の .exe を指定する**アプリケーションを追加…**から行えます。Radiata はそのゲームの実行中だけパススルーモードになり、終了時にキャプチャーを復帰させます。トレイには「(auto: <ゲーム名>)」と表示されます。",
         ["Each entry engages **While Running** (recommended - anticheat watches from launch) or **While Frontmost** (only while the game's window is focused)."] =
@@ -743,8 +733,8 @@ internal static class HelpTextJa
             "呼び出し操作（呼び出しの組み合わせ）",
         ["triggers chord builder hold tap add another trigger remove row fn bumper trigger touchpad swipe select start l3 r3 dpad combined summon invoke gesture customize"] =
             "triggers トリガー 組み合わせ 作成 長押し 短押し 追加 行の削除 fn バンパー トリガー タッチパッド スワイプ select start l3 r3 dpad 組み合わせ 呼び出し ジェスチャー カスタマイズ",
-        ["**Settings ▸ Customize ▸ Triggers** is the chord builder: which controller gestures summon a wheel. Each row is one live chord - a **button** (Fn or L4/R4 / Bumper / Trigger / Touchpad) paired with how it's **combined** (Trigger, Home, L3/R3, Select/Start, D-Pad L/R, or a touchpad edge-swipe). The options adapt to the detected pad: **Fn** appears for a DualSense Edge, **L4/R4** for a pad with extra buttons on Bluetooth, and **Touchpad** only for pads that have one. Those dedicated buttons need no second button - they open a wheel on their own."] =
-            "**設定 ▸ カスタマイズ ▸ トリガー**はコードの組み立て画面で、どのコントローラー操作でホイールを呼び出すかを決めます。各行が 1 つの有効なコードで、**ボタン**（Fn または L4/R4 ／ バンパー ／ トリガー ／ タッチパッド）と、その**組み合わせ方**（トリガー、Home、L3/R3、Select/Start、十字キーの左右、タッチパッドの端からのスワイプ）の組で表されます。選択肢は検出されたコントローラーに合わせて変わります。**Fn** は DualSense Edge で、**L4/R4** は Bluetooth 接続で追加ボタンを持つコントローラーで、**タッチパッド**はタッチパッドのあるコントローラーでのみ現れます。これらの専用ボタンに 2 つ目のボタンは不要で、単独でホイールを開きます。",
+        ["**Settings ▸ Customize ▸ Triggers** is the chord builder: which controller gestures summon a wheel. The options adapt to the detected pad: **Fn** appears for a DualSense Edge, **L4/R4** for a pad with extra buttons on Bluetooth, and **Touchpad** only for pads that have one. Those dedicated buttons need no second button."] =
+            "**設定 ▸ カスタマイズ ▸ 呼び出し操作**はコードの組み立て画面で、どのコントローラー操作でホイールを呼び出すかを決めます。選択肢は検出されたコントローラーに合わせて変わります。**Fn** は DualSense Edge で、**L4/R4** は Bluetooth 接続で追加ボタンを持つコントローラーで、**タッチパッド**はタッチパッドのあるコントローラーでのみ現れます。これらの専用ボタンに 2 つ目のボタンは不要です。",
         ["**+ Add Another Trigger** appends a row; a row's **✕** removes it. Every row stays live at once - up to **three** - and the set is remembered **per controller type**, so an Edge and an Xbox pad each keep their own chords."] =
             "**+ 呼び出し操作を追加** で行を追加し、行の **✕** で削除します。すべての行が同時に有効で、最大 **3 行**まで設定できます。設定は**コントローラーの種類ごと**に記憶されるため、Edge と Xbox コントローラーはそれぞれ独自の組み合わせを保持します。",
         ["How each chord behaves (hold + tap, which wheel it opens, Hold vs Toggle) is in [[opening-a-wheel|Opening a wheel]]; the both-sides version of a chord toggles the wheels on and off, see [[wheel-open-extras|While a wheel is open]]."] =
@@ -755,10 +745,10 @@ internal static class HelpTextJa
             "アクセシビリティ（設定 ▸ 詳細）",
         ["accessibility wheels toggle on off swap left right both sticks either stick one stick ignores opposite stick sidedness aim drift always show hub battery reduce motion confetti fade parallax animation effects still narration speak speech spoken screen reader narrator voice volume system-wide windows narrator settings onboarding blind low vision"] =
             "アクセシビリティ ホイール トグル オン オフ 入れ替え 左 右 両スティック どちらのスティック 片方のスティック 反対側のスティックを無視 左右 照準 ドリフト ハブを常に表示 バッテリー 視覚効果を減らす 紙吹雪 フェード パララックス アニメーション 効果 静止 ナレーション 読み上げ 音声 スクリーンリーダー ナレーター ボイス 音量 システム全体 windows ナレーター 設定 初回セットアップ 全盲 弱視",
-        ["The **Accessibility** section gathers six checkboxes, in **Settings ▸ Advanced**. The same set is offered during first-run setup from the **Accessibility…** button on the Look step:"] =
-            "**アクセシビリティ** セクションには 6 つのチェックボックスがまとまっており、**設定 ▸ 詳細** にあります。同じ設定は、初回セットアップの Look ステップにある **アクセシビリティ** ボタンからも設定できます。",
-        ["Two of them are **indented under the box that ticks them**: turning on **Wheels toggle on/off** also ticks **Swap left/right**, and turning on **Reduce motion** also ticks **Always show hub**, because each pair works best together. Both children stay yours to tick or clear on their own, and once you set one by hand it stops following its parent."] =
-            "そのうち 2 つは**それをチェックするボックスの下にインデント**されています。**ホイールをトグルで開閉** をオンにすると **左右を入れ替え** もチェックされ、**動きを減らす** をオンにすると **常にハブを表示** もチェックされます。それぞれの組は一緒に使うと最も効果的だからです。子の項目はどちらも自由にチェック・解除でき、一度手動で設定すると親に追従しなくなります。",
+        ["The **Accessibility** section gathers six checkboxes, in **Settings ▸ Advanced**. The same set is offered during first-run setup:"] =
+            "**アクセシビリティ** セクションには 6 つのチェックボックスがまとまっており、**設定 ▸ 詳細** にあります。同じ設定は、初回セットアップでも提示されます。",
+        ["Turning on **Wheels toggle on/off** also ticks **Swap left/right**, and turning on **Reduce motion** also ticks **Always show hub**, because each pair works best together."] =
+            "**ホイールをトグルで開閉** をオンにすると **左右を入れ替え** もチェックされ、**動きを減らす** をオンにすると **常にハブを表示** もチェックされます。それぞれの組は一緒に使うと最も効果的だからです。",
         ["**Wheels toggle on/off** and **Swap left/right** - whether an invoked wheel stays up until you dismiss it, and which wheel each hand opens (see [[opening-a-wheel|Opening a wheel]])."] =
             "**ホイールをトグルで開閉** と **左右を入れ替え** - 呼び出したホイールを閉じるまで表示し続けるかどうかと、どちらの手がどちらのホイールを開くか（[[opening-a-wheel|ホイールを開く]] を参照）。",
         ["**Narration** - speaks what you're doing aloud: which wheel opened, the slice you arm and its current state, hold-to-confirm progress, what a fire actually did, volume levels as you scrub, edit-mode moves, and Game Grid browsing. It works alongside a screen reader."] =
@@ -833,8 +823,6 @@ internal static class HelpTextJa
             "**HID 診断…** — Radiata が読み取っている生のコントローラーレポートをリアルタイムで表示します。コントローラーが実際に何を送っているのかをサポートに尋ねられたときに役立ちます。",
         ["**Email Log to Developer…** - saves a diagnostic ZIP to your Desktop and opens an addressed email. Review the ZIP before attaching and sending it: logs can include device identifiers, account names in file paths, and application or game names. Radiata does not automatically send the attachment."] =
             "**開発者にログを送信…** — 診断用の ZIP をデスクトップに保存し、宛先を入れたメールを開きます。添付して送る前に ZIP を確認してください。ログにはデバイス識別子、ファイルパス内のアカウント名、アプリやゲームの名前が含まれることがあります。Radiata が添付ファイルを自動送信することはありません。",
-        ["**Back Up Settings…** and **Restore Settings…** sit lower in the same dropdown, and the **resets** below them - all described under Backup & reset."] =
-            "**設定をバックアップ…** と **設定を復元…** は同じドロップダウンの下の方にあり、その下に**リセット**の各項目が並びます。いずれもバックアップとリセットの項で説明しています。",
         ["Backup & reset"] =
             "バックアップとリセット",
         ["**Back Up Settings…** - saves everything that makes Radiata yours (wheels, colors, settings, and your Game Grid cover/logo picks) to a .zip in `Documents\\Radiata Backups`."] =
@@ -845,10 +833,10 @@ internal static class HelpTextJa
             "**Radiata をアンインストール…**: スタートアップ登録、HidHide への登録、Radiata 自身のファイルを削除します。共有ドライバーと設定については、既定でオフのチェックボックスが用意されています。Radiata のフォルダー内のそれ以外のものはそのまま残ります。",
         ["Updates"] =
             "更新",
-        ["**Check for Updates** - asks `getradiata.app/update` for a newer version right now. When one is found the button becomes **Install Update** and opens the update prompt."] =
-            "**更新を確認**: `getradiata.app/update` に、より新しいバージョンがあるかを今すぐ問い合わせます。 見つかると、ボタンが**更新をインストール**に変わり、更新の確認画面が開きます。",
-        ["**Automatic** - the checkbox beside the button: when on, the same check runs at startup and once a day. Found updates announce themselves with an on-screen notice (click it to open the update) and a line in this tab; a version you choose to **skip** stops announcing itself, though the line here still shows it. **Skip This Version** is offered only after you have pressed **Later** on that version once."] =
-            "**自動** — ボタンの横のチェックボックスです。オンにすると、同じ確認が起動時と 1 日 1 回実行されます。見つかった更新は画面上の通知（クリックすると更新が開きます）とこのタブの 1 行で知らせます。**スキップ**を選んだバージョンは以後知らせなくなりますが、ここの行には引き続き表示されます。 **このバージョンをスキップ**は、そのバージョンで一度**後で**を押したあとにだけ表示されます。",
+        ["**Check for Updates** - asks `getradiata.app/update` for a newer version right now. When one is found the update prompt opens at once, and the button becomes **Install Update** to reopen it later."] =
+            "**更新を確認**: `getradiata.app/update` に、より新しいバージョンがあるかを今すぐ問い合わせます。 見つかるとすぐに更新の確認画面が開き、ボタンが**更新をインストール**に変わって、あとで開き直せます。",
+        ["**Automatic**: when on, the same check runs at startup and once a day. A version you choose to **skip** stops announcing itself, though the line here still shows it. **Skip This Version** is offered only after you have pressed **Later** on that version once."] =
+            "**自動**: オンにすると、同じ確認が起動時と 1 日 1 回実行されます。**スキップ**を選んだバージョンは以後知らせなくなりますが、ここの行には引き続き表示されます。**このバージョンをスキップ**は、そのバージョンで一度**後で**を押したあとにだけ表示されます。",
         ["Resets can't be undone - **back up first**."] =
             "リセットは元に戻せません。**先にバックアップしてください。**",
         ["The game-art buttons live in their own **Game Grid** section - see [[game-grid-options|Game Grid options]]."] =
@@ -937,8 +925,8 @@ internal static class HelpTextJa
             "reWASD、DS4Windows などのコントローラーツール",
         ["rewasd ds4windows dsx inputmapper steam input joytokey antimicrox x360ce vjoy hidhide hidguardian scptoolkit remapper conflict virtual controller duplicate xbox slot autodetect"] =
             "rewasd ds4windows dsx inputmapper steam input joytokey antimicrox x360ce vjoy hidhide hidguardian scptoolkit リマッパー 競合 仮想コントローラー 重複 xbox スロット 自動検出",
-        ["Two tools can read one pad and produce two outputs, or one can hide the pad from the other. Start with one active remapper for that controller. Coexistence depends on versions, hiding rules, transport and game."] =
-            "2 つのツールが 1 つのパッドを読んで 2 系統の出力を作ることもあれば、一方がもう一方からパッドを隠すこともあります。そのコントローラーに対して有効なリマッパーは 1 つから始めてください。共存できるかどうかは、バージョン、隠蔽のルール、接続方法、ゲームによって変わります。",
+        ["Two tools can read one pad and produce two outputs, or one can hide the pad from the other. Start with one active remapper for that controller."] =
+            "2 つのツールが 1 つのパッドを読んで 2 系統の出力を作ることもあれば、一方がもう一方からパッドを隠すこともあります。そのコントローラーに対して有効なリマッパーは 1 つから始めてください。",
         ["reWASD"] =
             "reWASD",
         ["Turn **Remap OFF** for the affected device or group and pause **Autodetect** for the test. Closing the main window does not necessarily stop mappings. Check the tray agent and confirm its virtual output is gone before retesting. See [reWASD Tray Agent](https://help.rewasd.com/interface/tray-agent.html)."] =
@@ -955,8 +943,8 @@ internal static class HelpTextJa
             "その他の入力源",
         ["**JoyToKey, AntiMicroX, macros and hardware profiles** can emit keyboard or mouse events alongside gamepad input. Neutralizing Radiata's virtual pad does not neutralize those events. Disable the mapping or controller [[turbo-mode|Turbo mode]] for the test."] =
             "**JoyToKey、AntiMicroX、マクロ、ハードウェアのプロファイル**は、ゲームパッドの入力と並んでキーボードやマウスのイベントを送ることがあります。Radiata の仮想パッドを無効化しても、それらのイベントは無効化されません。テストの間は、その割り当てかコントローラーの [[turbo-mode|連射モード]] を無効にしてください。",
-        ["**x360ce, vJoy-based tools, streaming clients and vendor utilities** can add controllers or translation layers. Check Steam Remote Play, Sunshine/Moonlight, Parsec and controller software when relevant. End only unused sessions; a remote player's virtual controller may be their only input."] =
-            "**x360ce、vJoy 系のツール、ストリーミングのクライアント、メーカー製ユーティリティ**は、コントローラーや変換層を追加することがあります。必要に応じて Steam Remote Play、Sunshine/Moonlight、Parsec、コントローラー用ソフトウェアを確認してください。終了するのは未使用のセッションだけにしてください。離れた場所にいるプレイヤーの仮想コントローラーが、その人の唯一の入力かもしれません。",
+        ["**x360ce, vJoy-based tools, streaming clients and vendor utilities** can add controllers or translation layers. Check Steam Remote Play, Sunshine/Moonlight, Parsec and controller software when relevant."] =
+            "**x360ce、vJoy 系のツール、ストリーミングのクライアント、メーカー製ユーティリティ**は、コントローラーや変換層を追加することがあります。必要に応じて Steam Remote Play、Sunshine/Moonlight、Parsec、コントローラー用ソフトウェアを確認してください。",
         ["**Old HidGuardian or ScpToolkit installations** can leave filtering or replacement drivers behind. Use the original project's removal guidance or support; do not delete arbitrary HID devices, Bluetooth drivers or registry filters. HidHide and HidGuardian are different components."] =
             "**古い HidGuardian や ScpToolkit のインストール**は、フィルタードライバーや置き換えドライバーを残していることがあります。元のプロジェクトの削除手順やサポートを利用してください。HID デバイス、Bluetooth ドライバー、レジストリのフィルターを手当たり次第に削除してはいけません。HidHide と HidGuardian は別のコンポーネントです。",
         ["**Wrong player or no spare Xbox slot?** XInput exposes four slots, which may include virtual pads. Temporarily stop unused virtual outputs and reconnect in the intended order. If Radiata reports uncertainty about its own output, wait for reconnection or quit and reopen Radiata; reinstalling drivers is not the first fix."] =
@@ -1035,8 +1023,8 @@ internal static class HelpTextJa
             "**ゲームはボーダーレスウィンドウで実行してください。** 排他的フルスクリーンは避けます。排他的フルスクリーンは Radiata が描画に使っているコンポジターを迂回してしまいます。設定はたいていのゲームの表示オプションにあり、Windows 10 と 11 での性能差はごくわずかです。",
         ["Radiata draws on the **primary display only** - on a multi-monitor rig, make your gaming display the Windows primary (Settings ▸ System ▸ Display)."] =
             "Radiata が描画するのは**メインディスプレイのみ**です。マルチモニター環境では、ゲーム用のディスプレイを Windows のメインディスプレイに設定してください（設定 ▸ システム ▸ ディスプレイ）。",
-        ["Windows-secured screens (UAC prompts, the lock screen) can never be drawn over. That's a Windows limitation, and nothing can work around it."] =
-            "Windows が保護している画面（UAC のダイアログ、ロック画面）の上には描画できません。これは Windows の制限で、回避する方法はありません。",
+        ["Windows-secured screens (UAC prompts, the lock screen) can never be drawn over."] =
+            "Windows が保護している画面（UAC のダイアログ、ロック画面）の上には描画できません。",
 
         // ── topic:steam-conflicts ──
         ["Steam Input & Steam quirks"] =
@@ -1049,8 +1037,8 @@ internal static class HelpTextJa
             "**ボタンが違う、動作が重複しますか。** ゲームを閉じた状態で **Steam ライブラリ ▸ プロパティ ▸ コントローラ**を開き、ゲームごとの上書きで **Steam Input を無効にする**を試してください。起動し直して比べ、ゲームやリモート構成が Steam Input を必要とする場合は元の設定に戻します。全体のオプションは **Steam ▸ 設定 ▸ コントローラ**にあり、名称は Steam のバージョンによって異なります。",
         ["**No input with Steam Input disabled?** The game may not support Radiata's virtual DualShock controller. For a Sony pad, try [[controller-mode|Xbox Mode]] before launching, or restore Steam Input. That's a game compatibility choice, not necessarily a driver failure."] =
             "**Steam Input を無効にすると入力がなくなりますか。** そのゲームが Radiata の仮想 DualShock コントローラーに対応していない可能性があります。Sony のパッドなら、起動前に [[controller-mode|Xbox モード]] を試すか、Steam Input を戻してください。これはゲームの互換性の問題であって、必ずしもドライバーの不具合ではありません。",
-        ["**Double input despite a successful cloak?** Steam may have opened the physical controller before Radiata hid it. Save and close Steam games before fully exiting Steam, then start Radiata and let capture settle before reopening Steam. Reconnecting the pad can also release stale handles. Follow any controller-unblock notice; closing Steam's window alone may leave it running."] =
-            "**クロークに成功しているのに二重入力になりますか。** Radiata が隠す前に Steam が物理コントローラーを開いていた可能性があります。Steam を完全に終了する前に Steam のゲームを保存して閉じ、そのあと Radiata を起動してキャプチャーが落ち着くのを待ってから Steam を開き直してください。パッドを接続し直すことでも古いハンドルが解放されることがあります。コントローラーのブロック解除の通知が出たら従ってください。Steam はウィンドウを閉じただけでは動作し続けることがあります。",
+        ["**Double input despite a successful cloak?** Steam may have opened the physical controller before Radiata hid it. Save and close Steam games before fully exiting Steam, then start Radiata and let capture settle before reopening Steam. Reconnecting the pad can also release stale handles. Closing Steam's window alone may leave it running in the tray."] =
+            "**クロークに成功しているのに二重入力になりますか。** Radiata が隠す前に Steam が物理コントローラーを開いていた可能性があります。Steam を完全に終了する前に Steam のゲームを保存して閉じ、そのあと Radiata を起動してキャプチャーが落ち着くのを待ってから Steam を開き直してください。パッドを接続し直すことでも古いハンドルが解放されることがあります。Steam はウィンドウを閉じただけでは、トレイで動作し続けることがあります。",
         ["**Desktop keys or mouse movement?** Check Steam's **Desktop Layout** and **Guide Button Chord** layout as well as the game's layout. These can emit input outside the game. See [[controller-conflict-checklist|Controller conflict checklist]] for a controlled comparison."] =
             "**デスクトップのキー操作やマウスの動きが出ますか。** ゲームのレイアウトに加えて、Steam の**デスクトップレイアウト**と **Guide ボタンのコード**のレイアウトも確認してください。これらはゲームの外へ入力を送ることがあります。条件をそろえて比べるには [[controller-conflict-checklist|コントローラー競合チェックリスト]] をご覧ください。",
         ["**Steam Remote Play may rely on Steam Input.** Keep a local fallback before changing its input path. Valve explains the translation layer in [Steam Input gamepad emulation](https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices)."] =
@@ -1163,8 +1151,8 @@ internal static class HelpTextJa
             "ワークショップ テスト 試験 デバッグ 共有 zip 展開 送る 友達 インストール ライセンス トレース ログ スキップ エラー 表示されない 見つからない フォルダー 入れ子 バックアップ 別の PC 移行 ドラッグ ドロップ",
         ["To share a package, zip the files **inside** its folder (not the folder itself) and name the zip after the package. The person installing it drops the zip onto Radiata's **Settings** window and accepts the confirmation - or uses **Extract All** into their own Materials or Arcade Games folder and restarts Radiata."] =
             "パッケージを共有するには、フォルダー自体ではなく、フォルダー**の中**のファイルを ZIP に圧縮し、ZIP にパッケージ名を付けます。インストールする側は、その ZIP を Radiata の **設定** ウィンドウにドロップして確認に同意するか、自分の Materials または Arcade Games フォルダーに **すべて展開** して Radiata を再起動します。",
-        ["Radiata is a powerful radial menu for gaming controllers. Launch a game, join the Discord call, swap to headphones, start your stream, all from a controller."] =
-            "Radiata は、ゲームコントローラー向けの強力なラジアルメニューです。ゲームの起動、Discord の通話への参加、ヘッドホンへの切り替え、配信の開始まで、すべてコントローラーから行えます。",
+        ["Radiata is a powerful radial menu for gaming controllers."] =
+            "Radiata は、ゲームコントローラー向けの強力なラジアルメニューです。",
         ["Try it now: open a wheel with **{invoke}**."] =
             "さっそく試してみましょう。次の操作でホイールを開きます: **{invoke}**。",
         ["**Game Grid** - a universal launcher for every installed game across Steam, Epic, Playnite, GOG, Xbox, Battle.net, Amazon, itch, Ubisoft and EA."] =
@@ -1193,16 +1181,12 @@ internal static class HelpTextJa
             "**スタートメニュー**のショートカットを追加し、**初回**インストール時には Radiata を **Windows と同時に起動**するよう設定します。トレイメニューまたは **設定 ▸ 詳細** で無効にできます。",
         ["Nothing sneaky or malicious comes with Radiata. Radiata is GPLv3 free software."] =
             "Radiata には、怪しいものや悪意のあるものは一切付属しません。Radiata は GPLv3 のフリーソフトウェアです。",
-        ["Installing over an existing copy is an **upgrade in place**. Your wheels, settings and game art are left alone."] =
-            "既存のコピーに上書きインストールすると**その場でのアップグレード**になります。ホイール、設定、ゲームアートはそのまま残ります。",
         ["Driver prompts (UAC prompts)"] =
             "ドライバーの確認（UAC ダイアログ）",
         ["Leave **Install drivers (recommended)** selected and approve any necessary Windows prompts that follow. **ViGEmBus** and **HidHide** are the open-source drivers that keep duplicate controller input out of the game. See [[input-isolation|Input isolation]]."] =
             "**ドライバーをインストール（推奨）** を選択したままにして、続いて表示される必要な Windows の確認を承認してください。**ViGEmBus** と **HidHide** は、コントローラー入力の二重化をゲームに届かないようにするオープンソースのドライバーです。[[input-isolation|入力の分離]] をご覧ください。",
         ["**Declining is safe.** Radiata still works; games just also see your controller while a wheel is open, which is annoying. Install them later any time from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**."] =
             "**拒否しても安全です。** Radiata は引き続き動作しますが、ホイールが開いている間はゲームにもコントローラー入力が届き、邪魔になります。後からいつでも **設定 ▸ 詳細 ▸ トラブルシューティング ▸ ドライバーをインストール/修復** からインストールできます。",
-        ["The drivers are shared system components other tools may also use, so if you uninstall Radiata, removing the drivers as well is optional."] =
-            "このドライバーは他のツールも使う共有システムコンポーネントなので、Radiata をアンインストールするときにドライバーも削除するかどうかは任意です。",
         ["Radiata then lives in the **system tray**. Click the icon for Settings or right-click for the tray menu. Then start at [[opening-a-wheel|Opening a wheel]]."] =
             "その後、Radiata は**システムトレイ**に常駐します。アイコンをクリックすると設定が開き、右クリックするとトレイメニューが開きます。次は [[opening-a-wheel|ホイールを開く]] から始めてください。",
         ["**Updates are discovered automatically** by default. You can manually check for updates at **Settings ▸ Advanced ▸ Check for Updates**. Radiata always verifies the download before running it."] =
@@ -1211,20 +1195,20 @@ internal static class HelpTextJa
             "**アンインストール**は **設定 ▸ 詳細 ▸ トラブルシューティング ▸ Radiata をアンインストール…** から、または Windows の**インストールされているアプリ**の一覧から行えます。設定と共有ドライバーも同じ手順で削除できます。",
         ["Your current setting: open a wheel with **{invoke}**."] =
             "現在の設定では、次の操作でホイールを開きます: **{invoke}**。",
-        ["Set your own chords (button combos that open a wheel) in [[triggers|Settings ▸ Customize ▸ Triggers]]."] =
-            "独自の組み合わせ（ホイールを開くボタンの組み合わせ）は [[triggers|設定 ▸ カスタマイズ ▸ 呼び出し操作]] で設定できます。",
-        ["**Flip mid-gesture:** while holding a chord, tap the opposite bumper or trigger to switch to the other wheel without having to re-input the entire chord."] =
-            "**操作の途中で切り替える:** 組み合わせを押し続けたまま、反対側のバンパーまたはトリガーをタップすると、組み合わせ全体を入力し直さなくても、もう一方のホイールに切り替わります。",
+        ["Set your own button combos in [[triggers|Settings ▸ Customize ▸ Triggers]]."] =
+            "独自のボタンの組み合わせは [[triggers|設定 ▸ カスタマイズ ▸ 呼び出し操作]] で設定できます。",
+        ["**Flip mid-gesture:** while holding a chord, tap the opposite bumper or trigger to switch to the other wheel."] =
+            "**操作の途中で切り替える:** 組み合わせを押し続けたまま、反対側のバンパーまたはトリガーをタップすると、もう一方のホイールに切り替わります。",
         ["**Either** analog stick aims, but it's easiest if you use the hand that's not holding the shoulder button. **Wheel ignores opposite stick** ([[accessibility|Accessibility setting]]) narrows it to one stick per wheel."] =
             "**どちらの**アナログスティックでも照準できますが、ショルダーボタンを押していない手のスティックを使うのがいちばん楽です。**ホイールは反対側のスティックを無視**（[[accessibility|アクセシビリティの設定]]）を有効にすると、ホイールごとに 1 本のスティックに絞られます。",
         ["**Tilt the stick** toward a slice and it lights up. **Release the trigger** to fire it."] =
             "**スティックをスライスの方向へ傾ける**と、そのスライスが光ります。**トリガーを離す**と実行されます。",
         ["**Release while centered** (stick in the deadzone) **cancels**."] =
             "**中央のまま離す**（スティックがデッドゾーン内）と**取り消し**になります。",
-        ["A slice that still **needs configuring** (such as a voice-join with no URL) arms as **\"Configure in Settings\"**. Choosing it takes you to the configuration screen or the setup wizard it needs."] =
-            "まだ**設定が必要な**スライス（URL のないボイス参加など）は **「設定で構成」** として選択されます。選択すると、必要な設定画面またはセットアップウィザードに移動します。",
-        ["Slices with **Hold to confirm** are protected from accidental triggering, which is useful for Sleep, Power Down, etc. Hold the stick on them (0.8 s) and they'll activate. You can set this on any slice in the Settings wheel editors."] =
-            "**長押しで確認**のスライスは、誤って実行されないよう保護されます。スリープや電源オフなどに便利です。スティックをそのスライスに合わせたまま 0.8 秒保持すると実行されます。設定のホイールエディターでどのスライスにも指定できます。",
+        ["A slice that needs configuring takes you to the correct config screen or setup wizard."] =
+            "設定が必要なスライスを選ぶと、適切な設定画面またはセットアップウィザードに移動します。",
+        ["Slices with **Hold to confirm** are protected from accidental triggering, which is useful for Sleep, Power Down, etc. You can set this on any slice in the Settings wheel editors."] =
+            "**長押しで確認**のスライスは、誤って実行されないよう保護されます。スリープや電源オフなどに便利です。設定のホイールエディターでどのスライスにも指定できます。",
         ["**D-Pad 🡅 🡇** adjusts system volume."] =
             "**十字キー 🡅 🡇** はシステム音量を調整します。",
         ["**D-Pad 🡄 🡆** steps the Alt-Tab window switcher by default - or [[volume-mixer|virtual desktops, track skip, or mic volume]]. Choose in **Settings ▸ Customize ▸ D-Pad 🡄 🡆**. "] =
@@ -1235,8 +1219,8 @@ internal static class HelpTextJa
             "ホイールを無効にしても変わるのはホイールのルーティングだけです。仮想コントローラーとクロークはそのままの位置に残り、基本的な操作はそのコントローラーを通り続け、ネイティブ機能は**戻りません**。キャプチャーを解放して実機のコントローラーを使うには [[passthru-mode|パススルーモード]] を使ってください。これにより、特殊な触覚フィードバックやタッチパッドなど、メーカー固有の機能が再び使えるようになります。",
         ["Your current setting: toggle the wheels with **{disable}**."] =
             "現在の設定では、次の操作でホイールの有効・無効を切り替えます: **{disable}**。",
-        ["**Start editing a wheel:** with a wheel open, **click either stick** (L3/R3). The wheel centers and stays up after you release the trigger."] =
-            "**ホイールの編集を始める:** ホイールを開いた状態で**どちらかのスティックをクリック**（L3/R3）します。ホイールが中央に寄り、トリガーを離しても表示されたままになります。",
+        ["**Start editing a wheel:** with a wheel open, **click either stick** (L3/R3)."] =
+            "**ホイールの編集を始める:** ホイールを開いた状態で**どちらかのスティックをクリック**（L3/R3）します。",
         ["**Use either stick**. While you're editing, non-logo slices always show their labels regardless of the [[show-labels|Label setting]]."] =
             "**どちらのスティックでも操作できます。** 編集中は、ロゴのないスライスは [[show-labels|ラベル設定]] にかかわらず常にラベルを表示します。",
         ["**Wheel ignores opposite stick** ([[accessibility|Accessibility setting]]) can override this."] =
@@ -1253,10 +1237,8 @@ internal static class HelpTextJa
             "**元に戻す／やり直す:** **L1 / R1**。編集モードにとどまっている間は、複数のステップを元に戻したりやり直したりできます。",
         ["**Exit + save:** **{circle}**, click the stick again, or press an **Fn** / **L4/R4** button."] =
             "**終了して保存:** **{circle}**、スティックの再クリック、または **Fn** / **L4/R4** ボタンを押します。",
-        ["**Want only one wheel?** Delete every slice off the other one. A wheel with **no slices is disabled**. That side's chord stays fully usable in the game. Remove slices from Settings, or in [[edit-mode|edit mode]] with **hold {square}** until the last one is gone."] =
-            "**ホイールを 1 つだけにしたいですか。** もう一方のスライスをすべて削除してください。**スライスのないホイールは無効**になり、その側のコードはゲーム内でそのまま使えます。設定から、または [[edit-mode|編集モード]] で **{square} を長押し**して最後の 1 つがなくなるまで削除します。",
-        ["If you accidentally empty **both** wheels, Settings opens so you can rebuild one or both of them."] =
-            "誤って**両方**のホイールを空にした場合は、一方または両方を作り直せるように設定が開きます。",
+        ["Delete every slice on a wheel to disable it. That side's chord stays fully usable in the game. Remove slices from Settings, or in [[edit-mode|edit mode]] with **hold {square}** until the last one is gone."] =
+            "ホイールのスライスをすべて削除すると、そのホイールは無効になります。その側のコードはゲーム内でそのまま使えます。設定から、または [[edit-mode|編集モード]] で **{square} を長押し**して最後の 1 つがなくなるまで削除します。",
         ["If a wheel has only one slice and it's **the Arcade Launcher**, then that wheel is replaced by the Arcade Launcher directly."] =
             "ホイールのスライスが **アーケードランチャー** 1 つだけの場合、そのホイールは開かずに、アーケードランチャーが直接開きます。",
         ["**To set it up:** just delete all slices on a wheel except a single **Arcade ▸ Arcade Launcher** slice. You can do that in Settings, or in [[edit-mode|edit mode]] with **hold {square}**."] =
@@ -1277,26 +1259,26 @@ internal static class HelpTextJa
             "ゲームを選ぶと、Radiata が透過**ロゴ**を自動的に取得します。**↻ ボタン**でそのロゴに戻せます（必要ならダウンロードします）。**🡄 🡆** ボタンでそのゲーム用にダウンロード済みのロゴを順に切り替えられます。**[[integrations|SteamGridDB]] の設定が必要です。**",
         ["**Choosing a different icon drops the original game logo**. A slice's logo is independent of the [[cover-art|Game Grid's]]."] =
             "**別のアイコンを選ぶと、元のゲームロゴは破棄されます。** スライスのロゴは [[cover-art|ゲームグリッドのもの]] とは独立しています。",
-        ["**Everything auto-saves** - adds, removals, reorders, and edits to an existing slice (**Revert** undoes an in-progress edit). **A new slice created in Settings is not saved until you click Save Slice**. Entering **Ctrl+S** forces a save at any point."] =
-            "**すべて自動保存されます。** 追加、削除、並べ替え、既存スライスの編集が対象です（**元に戻す** は編集中の変更を取り消します）。**設定で作成した新しいスライスは、「スライスを保存」をクリックするまで保存されません。** **Ctrl+S** を押すと、いつでも強制的に保存されます。",
+        ["**A new slice created in Settings is not saved until you click Save Slice**. Entering **Ctrl+S** forces a save at any point."] =
+            "**設定で作成した新しいスライスは、「スライスを保存」をクリックするまで保存されません**。**Ctrl+S** を押すと、いつでも強制的に保存されます。",
         ["**Select** (Create/Share) - **cycle the selected game's cover** and save it. Your choices will cycle through default, then up to 10 top-rated SteamGridDB covers, then 5 flat colors if you just want the logo on a clean background."] =
             "**選択**（Create/Share）: **選択中のゲームのカバーを順に切り替えて**保存します。既定 → SteamGridDB の高評価カバー最大 10 点 → 単色 5 種の順に切り替わります。単色は、ロゴだけをすっきりした背景に載せたい場合に便利です。",
         ["Covers come from [[integrations|SteamGridDB]] - add a free API key in **Settings ▸ Advanced ▸ Integrations** for portrait covers and logos across every storefront. This is the best option. However, without SteamGridDB, you still get Steam's own art, [[playnite|Playnite]]'s covers, and the flat colors."] =
             "カバーは [[integrations|SteamGridDB]] から取得されます。**設定 ▸ 詳細 ▸ 連携** に無料の API キーを登録すると、すべてのストアのゲームで縦長カバーとロゴが使えるようになります。これが最善の方法です。ただし SteamGridDB がなくても、Steam 自身のアート、[[playnite|Playnite]] のカバー、単色は利用できます。",
         ["An **Arcade** slice opens a game right in the wheel, in an overlaid window you can quickly slide left or right to keep an eye on what's underneath. Pop it open to play a quick round without alt-tabbing out of your main game, while you wait on a patch to install, a lobby to fill up, or a loading screen to finish."] =
             "**アーケード**のスライスは、ホイールの中にそのままゲームを開きます。オーバーレイ表示のウィンドウは左右にすばやくスライドでき、下に何があるか確認できます。メインのゲームから Alt+Tab で抜けずにさっとひと勝負したいとき、パッチのインストール中やロビーが埋まるのを待つとき、ロード画面が終わるのを待つときに開いてみてください。",
-        ["**Arcade Launcher** opens the whole arcade. Each game is a cabinet on a round carousel with a live screenshot of where it was left. **Left/right** on the stick or D-Pad swings the next cabinet to the front, **{cross}** plays it. It **picks up where you left off** - straight back into the game you were last playing, or at the cabinets if that's where you closed it. Each game can also be directly-launched by adding a slice for it."] =
-            "**アーケードランチャー** はアーケード全体を開きます。各ゲームは円形のカルーセル上の筐体になっていて、最後に遊んだ画面のライブスクリーンショットが表示されます。スティックか十字キーの**左右**で次の筐体を手前に回し、**{cross}** で遊びます。**前回の続きから再開**し、最後に遊んでいたゲームにそのまま戻るか、筐体の一覧で閉じた場合はその一覧に戻ります。各ゲームは、そのスライスを追加すれば直接起動することもできます。",
+        ["**Arcade Launcher** opens the whole arcade. Each game is a cabinet on a round carousel with a live screenshot of where it was left. **Left/right** on the stick or D-Pad chooses, **{cross}** plays it. It **picks up where you left off** - straight back into the game you were last playing, or at the cabinets if that's where you closed it. Each game can also be directly-launched by adding a slice for it."] =
+            "**アーケードランチャー** はアーケード全体を開きます。各ゲームは円形のカルーセル上の筐体になっていて、最後に遊んだ画面のライブスクリーンショットが表示されます。スティックか十字キーの**左右**で選び、**{cross}** で遊びます。**前回の続きから再開**し、最後に遊んでいたゲームにそのまま戻るか、筐体の一覧で閉じた場合はその一覧に戻ります。各ゲームは、そのスライスを追加すれば直接起動することもできます。",
         ["**A wheel with the Arcade Launcher and nothing else** skips the wheel and goes straight to the Arcade Launcher - see [[arcade-direct-launch|Arcade direct-launch]]."] =
             "**アーケードランチャーだけのホイール**はホイールを省略して、アーケードランチャーへ直接移動します。[[arcade-direct-launch|アーケードの直接起動]] をご覧ください。",
         ["**{circle} always backs you out**. One press closes a menu or help card, the next steps out of the game: back to the **Arcade Launcher** when that's how you got in, otherwise straight out. **The game freezes exactly as you left it**, so you can come back later and carry on. Each game stores its own state and scoreboard."] =
             "**{circle} を押すと常に一段階戻ります。** 1 回押すとメニューやヘルプカードが閉じ、もう一度押すとゲームから出ます。**アーケードランチャー** から入った場合はそこへ戻り、それ以外はそのまま外へ出ます。**ゲームは終了時の状態のまま凍結される**ため、後で戻って続きから遊べます。各ゲームは自分の状態とスコアボードを個別に保存します。",
-        ["Over a game, the arcade only plays while your controller is **isolated** from it. Otherwise a card explains why and offers **hold {triangle} to play anyway**. Passthru Mode will mean no Arcade games can be played while you're in another game. See [[input-isolation|Input isolation]]."] =
-            "ゲームの上では、コントローラーがゲームから**分離**されている間だけアーケードが動作します。そうでない場合はカードが理由を説明し、**{triangle} を長押しでそれでも遊ぶ**を提示します。パススルーモードでは、別のゲームを実行している間はアーケードのゲームを遊べません。[[input-isolation|入力の分離]] をご覧ください。",
-        ["**Kabloom**: Minesweeper logic on a Floret Pentagonal Tiled field of flower petals. Move the cursor with the stick or d-pad. **{cross}** reveals a tile, **{square}** flags where you think there's a bee (or multiple bees, on later levels). Press **{square}** again to increase the flag count, or hold it for a question mark flag. Remaining bees are shown at the bottom of the screen. At the center of each floret is a nectar gem, collected when all the petals around it are cleared, which adds to your total score. Every board is solvable with no forced guesses."] =
-            "**Kabloom** — 花びらのフローレット五角形タイリングの盤面で遊ぶ、マインスイーパーのロジックです。カーソルはスティックか十字キーで動かします。**{cross}** でタイルを開き、**{square}** でハチ（後半のレベルでは複数のハチ）がいると思う場所に旗を立てます。**{square}** をもう一度押すと旗の数が増え、長押しするとクエスチョンマークの旗になります。残りのハチの数は画面の下部に表示されます。各フローレットの中心にはネクターの宝石があり、周囲の花びらをすべて開くと獲得でき、合計スコアに加算されます。どの盤面も、運任せの手なしで解けます。",
-        ["**More about \"no forced guesses\":** Boards 1-10 are generated on the fly and validated by the Solver before play. Every board from level 11 up is baked ahead of time and certified by a complete solver before it ships. Individual petal tiles can hold up to three bees on the later levels. The solver plays the board from every zero-clue petal you could open on. It runs the human patterns first (saturation, subset difference, overlap bounds, chained constraints) and when those run dry it groups the unknown petals that share the same set of clues into boxes, enumerates every way the remaining bees can be spread over each connected group of boxes, and folds in the total bee count so the petals no clue touches get reasoned about too. A level ships only when the certified start-points cover the whole crop, so the first petal you open is always one the proof began from, ensuring every possible start guarantees a solvable board. "] =
-            "**「運任せの手がない」についてもう少し。** レベル 1 から 10 の盤面はその場で生成され、プレイ前にソルバーで検証されます。レベル 11 以降の盤面はあらかじめ焼き込まれ、出荷前に完全なソルバーによって証明されています。後半のレベルでは、個々の花びらタイルに最大 3 匹のハチが入ります。ソルバーは、あなたが最初に開ける可能性のある手掛かりゼロの花びらすべてから盤面を解き進めます。まず人間的なパターン（飽和、部分集合の差、重なりの上下限、連鎖する制約）を適用し、それが尽きると、同じ手掛かりの組を共有する未知の花びらを箱にまとめ、連結した箱のグループごとに残りのハチの配り方をすべて数え上げ、ハチの総数も突き合わせることで、どの手掛かりも触れていない花びらについても推論します。証明済みの開始点が畑全体を覆うときだけレベルが出荷されるので、最初に開ける花びらは必ず証明の出発点のいずれかです。つまり、どの開始位置でも解ける盤面が保証されます。 ",
+        ["Over a game, the arcade only plays while your controller is **isolated** from it. Passthru Mode will mean no Arcade games can be played while you're in another game. See [[input-isolation|Input isolation]]."] =
+            "ゲームの上では、コントローラーがゲームから**分離**されている間だけアーケードが動作します。パススルーモードでは、別のゲームを実行している間はアーケードのゲームを遊べません。[[input-isolation|入力の分離]] をご覧ください。",
+        ["**Kabloom**: Similar to a certain game where you Sweep Mines, but on a field of flower petals. ([Floret Pentagonal Tiled](https://polytope.miraheze.org/wiki/Floret_pentagonal_tiling), for my fellow nerds.) Move the cursor with the stick or d-pad. **{cross}** reveals a tile, **{square}** flags where you think there's a bee (or multiple bees, on later levels). Press **{square}** again to increase the flag count, or hold it for a question mark flag. Remaining bees are shown at the bottom of the screen. At the center of each floret is a nectar gem, collected when all the petals around it are cleared, which adds to your total score. Every board is solvable with no forced guesses."] =
+            "**Kabloom** — 地雷を掃除するあのゲームに似ていますが、舞台は花びらの盤面です。（[フローレット五角形タイリング](https://polytope.miraheze.org/wiki/Floret_pentagonal_tiling)です。仲間のオタクの皆さんへ。）カーソルはスティックか十字キーで動かします。**{cross}** でタイルを開き、**{square}** でハチ（後半のレベルでは複数のハチ）がいると思う場所に旗を立てます。**{square}** をもう一度押すと旗の数が増え、長押しするとクエスチョンマークの旗になります。残りのハチの数は画面の下部に表示されます。各フローレットの中心にはネクターの宝石があり、周囲の花びらをすべて開くと獲得でき、合計スコアに加算されます。どの盤面も、運任せの手なしで解けます。",
+        ["**More about \"no forced guesses\":** Boards 1-10 are generated on the fly and validated by the Solver before play. Every board from level 11 up is baked ahead of time and certified by a complete solver before it ships. Individual petal tiles can hold up to three bees on the later levels. The solver plays the board from every zero-clue petal you could open on. It runs the human patterns first (saturation, subset difference, overlap bounds, chained constraints) and when those run dry it groups the unknown petals that share the same set of clues into boxes, enumerates every way the remaining bees can be spread over each connected group of boxes, and folds in the total bee count so the petals no clue touches get reasoned about too. The first petal you open is always one the proof began from, ensuring every possible start guarantees a solvable board. "] =
+            "**「運任せの手がない」についてもう少し。** レベル 1 から 10 の盤面はその場で生成され、プレイ前にソルバーで検証されます。レベル 11 以降の盤面はあらかじめ焼き込まれ、出荷前に完全なソルバーによって証明されています。後半のレベルでは、個々の花びらタイルに最大 3 匹のハチが入ります。ソルバーは、あなたが最初に開ける可能性のある手掛かりゼロの花びらすべてから盤面を解き進めます。まず人間的なパターン（飽和、部分集合の差、重なりの上下限、連鎖する制約）を適用し、それが尽きると、同じ手掛かりの組を共有する未知の花びらを箱にまとめ、連結した箱のグループごとに残りのハチの配り方をすべて数え上げ、ハチの総数も突き合わせることで、どの手掛かりも触れていない花びらについても推論します。最初に開ける花びらは必ず証明の出発点のいずれかです。つまり、どの開始位置でも解ける盤面が保証されます。",
         ["**Petalpop**: a ring of paddles around a flower of petals. Your analog stick controls every paddle together, so be careful! Hold **{cross}** to draw the paddles back like a slingshot, then release to **smash** the ball. Hit the core with a smash shot to clear the level. Pop a blue petal for multi-ball. \n\nFour sides and four levels to start, then five, six, seven and eight. You get one extra life for each size increase. Switch between spring and rail control via the **Start** menu."] =
             "**Petalpop** — 花びらの花を囲むパドルのリングです。アナログスティックは**すべてのパドル**を同時に動かすので、注意してください！ **{cross}** を長押しするとパチンコのようにパドルが引かれ、離すとボールを**強打**します。コアを強打で当てるとレベルクリアです。青い花びらを割るとマルチボールになります。\n\n最初は 4 辺と 4 レベル、続いて 5、6、7、8 と増えます。大きくなるたびに残機が 1 つ増えます。バネ操作とレール操作は **Start** メニューで切り替えます。",
         ["**Internode**: shoot down a twisting half-pipe and collect tokens while avoiding mines and gaps. Hitting a mine will drop your tokens, and hitting one when carrying no tokens sets you back one stretch. Falling in a gap always sets you back one stretch. **{cross}** jumps. \n\nCatching a full token streak will upgrade the final token in the pattern to a gold 10x token. Reach each checkpoint with enough tokens to bank them in your score, with extra bonuses for passing a stretch on the first try and for collecting every token in a stretch. Insufficient tokens keeps you looping the same stretch until you have enough. The course twists and turns harder every stage. \n\nCamera roll can be enabled/disabled in the **START** menu."] =
@@ -1317,8 +1299,8 @@ internal static class HelpTextJa
             "切り替えは即座で、戻すまで維持されますが、その瞬間ゲームからはコントローラーが差し替わったように見えます。**最良の結果を得るには、ゲームを起動する前に切り替えて**ください。",
         ["**A wired Xbox pad stays an Xbox pad.** If your physical controller is an Xbox pad on USB, or a USB wireless dongle, the game always gets a virtual Xbox pad and DualShock Mode cannot change it."] =
             "**有線の Xbox コントローラーは Xbox コントローラーのままです。** 物理コントローラーが USB 接続の Xbox コントローラー、または USB ワイヤレスアダプターの場合、ゲームには常に仮想 Xbox コントローラーが渡され、DualShock モードでは変更できません。",
-        ["This requires installing the isolation drivers. There's no virtual pad to switch without them, and firing the slice puts up an on-screen notice saying so. In [[passthru-mode|Passthru Mode]] the game reads your real controller, so the mode has nothing to change. See [[input-isolation|Input isolation]]."] =
-            "これには分離ドライバーのインストールが必要です。ドライバーがなければ切り替える仮想パッドが存在せず、スライスを実行すると画面上にその旨の通知が表示されます。[[passthru-mode|パススルーモード]] ではゲームは実際のコントローラーを読み取るため、モードを変えるものがありません。[[input-isolation|入力の分離]] を参照してください。",
+        ["This requires installing the isolation drivers. In [[passthru-mode|Passthru Mode]] the game reads your real controller, so the mode has nothing to change. See [[input-isolation|Input isolation]]."] =
+            "これには分離ドライバーのインストールが必要です。[[passthru-mode|パススルーモード]] ではゲームは実際のコントローラーを読み取るため、モードを変えるものがありません。[[input-isolation|入力の分離]] を参照してください。",
         ["Discord must be running. These slices talk to the Discord app on your PC, not to Discord's website. "] =
             "Discord が起動している必要があります。これらのスライスがやり取りするのは PC 上の Discord アプリであって、Discord のウェブサイトではありません。 ",
         ["**OBS Studio** ([obsproject.com](https://obsproject.com)) is the free, open-source program that dominates the Twitch and YouTube streaming space, and also allows you to record the screen. It builds a broadcast out of **scenes** - named layouts of game capture, camera, mic and overlays - that you switch between while live."] =
@@ -1331,18 +1313,18 @@ internal static class HelpTextJa
             "**メッセージ** — 送信するテキストの 1 行です。メッセージが空の場合（またはカスタムでキーがない場合）は **「設定で構成」** として選択され、実行するとそのスライスのエディターが開きます。",
         ["**Sends are limited to one per 15 seconds**. Hub shows the remaining cooldown. No spamming, please!"] =
             "**送信は 15 秒に 1 回までに制限されています。** ハブに残りの待ち時間が表示されます。連投はご遠慮ください。",
-        ["**Sony family** (DualSense Edge, DualSense, DualShock 4) over Bluetooth or USB: good support with clean input isolation. The **Edge's Fn buttons** are the reference trigger. Haptic triggers and touchpad will not be seen by games due to driver limitations unless you are in Passthru Mode."] =
-            "**Sony 系**（DualSense Edge、DualSense、DualShock 4）は Bluetooth と USB のいずれでも、入力の分離まで含めて良好に対応しています。**Edge の Fn ボタン**が基準となるトリガーです。ドライバーの制約により、パススルーモードでない限り、ゲームには触覚トリガーとタッチパッドが認識されません。",
-        ["**Pads with extra paddles or buttons** (e.g. **8BitDo Ultimate 2C**) - over **Bluetooth** the extra **L4/R4** buttons are read directly, so you can pick them in [[triggers|Settings ▸ Customize ▸ Triggers]] to summon a wheel on their own, or paired with a second button if you also use them in games. They're offered, not assumed: the default stays the standard bumper chord. Over **USB** the extra buttons are invisible to Radiata, except as mapped by the controller's own drivers. So connect over Bluetooth if you want native L4/R4 support, or map them deliberately."] =
-            "**追加のパドルやボタンを持つコントローラー**（例: **8BitDo Ultimate 2C**）— **Bluetooth** 経由では追加の **L4/R4** ボタンを直接読み取れるので、[[triggers|設定 ▸ カスタマイズ ▸ 呼び出し操作]] で選んで単独でホイールを呼び出したり、ゲーム内でも使う場合は 2 つ目のボタンと組み合わせたりできます。提示されるだけで前提にはしていません。既定は標準のバンパーの組み合わせのままです。**USB** 経由では、コントローラー自身のドライバーが割り当てた形を除き、追加のボタンは Radiata から見えません。ネイティブに L4/R4 を使いたい場合は Bluetooth で接続するか、意図して割り当ててください。",
+        ["**Sony family** (DualSense Edge, DualSense, DualShock 4) over Bluetooth or USB: good support with clean input isolation. The **Edge's Fn buttons** are the ideal inputs for Radiata. Haptic triggers and touchpad will not be seen by games due to driver limitations unless you are in Passthru Mode."] =
+            "**Sony 系**（DualSense Edge、DualSense、DualShock 4）は Bluetooth と USB のいずれでも、入力の分離まで含めて良好に対応しています。**Edge の Fn ボタン**は Radiata に最適な入力です。ドライバーの制約により、パススルーモードでない限り、ゲームには触覚トリガーとタッチパッドが認識されません。",
+        ["**Pads with extra paddles or buttons** (e.g. **8BitDo Ultimate 2C**) - over **Bluetooth** the extra **L4/R4** buttons are read directly, so you can pick them in [[triggers|Settings ▸ Customize ▸ Triggers]] to summon a wheel on their own, or paired with a second button if you also use them in games. Over **USB** the extra buttons are invisible to Radiata, except as mapped by the controller's own drivers. So connect over Bluetooth if you want native L4/R4 support, or map them deliberately."] =
+            "**追加のパドルやボタンを持つコントローラー**（例: **8BitDo Ultimate 2C**）— **Bluetooth** 経由では追加の **L4/R4** ボタンを直接読み取れるので、[[triggers|設定 ▸ カスタマイズ ▸ 呼び出し操作]] で選んで単独でホイールを呼び出したり、ゲーム内でも使う場合は 2 つ目のボタンと組み合わせたりできます。**USB** 経由では、コントローラー自身のドライバーが割り当てた形を除き、追加のボタンは Radiata から見えません。ネイティブに L4/R4 を使いたい場合は Bluetooth で接続するか、意図して割り当ててください。",
         ["**Genuine Xbox pads over Bluetooth** - isolated too, with an extra safeguard. Before presenting the stand-in pad, Radiata has a separate helper process **observe** that games really can't see the physical pad any more. If that check can't pass - or can't run - it falls back to shared-input mode instead of guessing, so a hidden pad with no stand-in won't leave you without a working controller."] =
             "**Bluetooth 経由の純正 Xbox コントローラー** — こちらも分離しますが、追加の安全策があります。代役のパッドを提示する前に、Radiata は独立したヘルパープロセスに、ゲームから物理コントローラーが本当に見えなくなったかを**観測**させます。その確認に通らない場合、あるいは実行できない場合は、推測せず入力共有モードに切り替えます。これにより、代役のないまま隠されたコントローラーで操作手段を失うことはありません。",
-        ["Isolation needs the drivers (ViGEm + HidHide). Without them every pad runs in shared-input mode (e.g. \"bleed-thru\"). Install from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**. Not sure which mode you're in? Hover the tray icon - see [[input-isolation|Input isolation]]."] =
-            "分離にはドライバー（ViGEm + HidHide）が必要です。ドライバーがない場合、すべてのコントローラーが入力共有モードで動作します（いわゆる入力漏れ）。**設定 ▸ 詳細 ▸ トラブルシューティング ▸ ドライバーをインストール/修復** からインストールしてください。どちらのモードか分からない場合は、トレイアイコンにマウスを重ねてください。[[input-isolation|入力の分離]] をご覧ください。",
+        ["Isolation needs the drivers (ViGEm + HidHide). Without them every pad runs in shared-input mode (e.g. \"bleed-thru\"). Install from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**. See [[input-isolation|Input isolation]]."] =
+            "分離にはドライバー（ViGEm + HidHide）が必要です。ドライバーがない場合、すべてのコントローラーが入力共有モードで動作します（いわゆる入力漏れ）。**設定 ▸ 詳細 ▸ トラブルシューティング ▸ ドライバーをインストール/修復** からインストールしてください。[[input-isolation|入力の分離]] をご覧ください。",
         ["With the optional isolation drivers installed, Radiata gives games a **virtual controller** - a DualShock 4 for Sony pads, an Xbox 360 pad for Xbox pads or in Xbox Mode - and **cloaks the physical pad** (HidHide) so the game can't see it twice. That's when capture succeeds. Other remappers, existing device access and unsupported input paths can all sabotage full isolation, and without the drivers games keep seeing your controller while a wheel is up. This is how you get bleed-thru."] =
             "任意の分離ドライバーを入れておくと、Radiata はゲームに**仮想コントローラー**（Sony のパッドには DualShock 4、Xbox のパッドや Xbox モードでは Xbox 360 パッド）を渡し、ゲームから二重に見えないよう**物理パッドをクローク**します（HidHide）。これはキャプチャーが成功した場合の話です。他のリマッパー、すでに開かれているデバイスアクセス、非対応の入力経路はいずれも完全な分離を妨げることがあり、ドライバーがなければホイールが開いている間もゲームはコントローラーを見続けます。これが入力漏れの原因です。",
-        ["**Which mode am I actually in? Hover the tray icon.** It reads **\"Radiata - isolated\"**, or names the reason it isn't (no drivers, Passthru Mode, a pad that can't be cloaked). When capture drops to shared-input mode you also get an on-screen notice."] =
-            "**実際にどのモードなのかは、トレイアイコンにマウスを重ねて確認してください。** **\"Radiata - isolated\"** と表示されるか、分離されていない理由（ドライバーなし、パススルーモード、隠せないパッド）が示されます。キャプチャが共有入力モードに落ちたときは画面上の通知も表示されます。",
+        ["Hovering over the tray icon will show which mode you're in. It reads **\"Radiata - isolated\"**, or names the reason it isn't (no drivers, Passthru Mode, a pad that can't be cloaked). When capture drops to shared-input mode you also get an on-screen notice."] =
+            "トレイアイコンにマウスを重ねると、どのモードかが分かります。**\"Radiata - isolated\"** と表示されるか、分離されていない理由（ドライバーなし、パススルーモード、隠せないパッド）が示されます。キャプチャが共有入力モードに落ちたときは画面上の通知も表示されます。",
         ["**Global toggle:** the tray's checkable **Passthru Mode** item, or the checkbox on **Settings ▸ Passthru Mode**. The tab appears only when the isolation drivers are installed."] =
             "**全体の切り替え:** トレイのチェック可能な **パススルーモード** 項目、または **設定 ▸ パススルーモード** のチェックボックス。このタブは分離ドライバーがインストールされているときだけ表示されます。",
         ["**Switch Passthru Mode on or off between play sessions, not mid-game.** Either direction swaps the controller a running game is reading - the virtual pad for your real one, or back - and most games don't go looking for a new controller once they've started, so the game loses input until it's relaunched."] =
@@ -1381,18 +1363,18 @@ internal static class HelpTextJa
             "**ホイールは反対側のスティックを無視** - 通常は、より深く傾けた方の**どちらのスティックでも**照準でき、どちらのスティックのクリックでも [[edit-mode|編集モード]] が開きます。このオプションでは、各ホイールが **1 本**のスティックだけを受け付けます。Hold では空いた手のスティック、Toggle ではホイール自身の側のスティックです。 ",
         ["**Reduce motion** - stops decorative movement everywhere. No confetti or sparks, no parallax, no zooming or drifting; wheels fade in in place, edit-mode rearranging is instant, and every hold-to-confirm effect becomes the same steady progress arc. Some Arcade features are automatically disabled. Progress meters, selection highlights and state readouts all stay. This setting respects Windows' own **Animation effects** switch as well."] =
             "**動きを減らす** — 装飾的な動きをすべて止めます。紙吹雪も火花も、パララックスも、ズームや漂う動きもありません。ホイールはその場でフェードインし、編集モードの並べ替えは瞬時になり、長押しで確定する効果はすべて同じ一定の進捗アークになります。一部のアーケード機能は自動的に無効になります。進捗メーター、選択のハイライト、状態表示はいずれも残ります。この設定は Windows 自体の**アニメーション効果**のスイッチにも従います。",
-        ["**Always show hub** - off (the default), the wheel's centre hub appears only when it has something to show. On, the hub is always drawn and also shows the controller battery: a steadier centre to read. **Reduce motion** assumes you want this checked as well, but you can set them independently too."] =
+        ["**Always show hub** - off (the default), the wheel's center hub appears only when it has something to show. On, the hub is always drawn and also shows the controller battery: a steadier center to read. **Reduce motion** assumes you want this checked as well, but you can set them independently too."] =
             "**常にハブを表示** — オフ（既定）では、ホイール中央のハブは見せるものがあるときだけ現れます。オンにするとハブが常に描かれ、コントローラーのバッテリー残量も表示されます。読み取りやすい落ち着いた中央になります。**動きを減らす**はこれもオンにする前提ですが、両方を個別に設定することもできます。",
         ["**Icons, not Logos** (the default) - only slices showing one of Radiata's built-in icons are labelled. A slice carrying artwork (a game logo, cover art, or a PNG you added) goes unlabelled, assuming the artwork includes or replaces the name."] =
             "**アイコンのみ（ロゴは除く）**（既定）: Radiata 内蔵のアイコンを表示しているスライスだけにラベルが付きます。アート（ゲームのロゴ、カバーアート、追加した PNG）を持つスライスにはラベルが付きません。アートが名前を含んでいる、または名前の代わりになっていると見なすためです。",
-        ["**Slices I Choose** - each slice's own **Show Label** checkbox decides, and it's the only mode in which that checkbox appears in the slice editor (see [[editor-desktop|Slice editor tricks]]). Every slice is created with **Show Label** unchecked, so switching to this mode starts you from an unlabelled wheel: check the few slices you want named."] =
-            "**選んだスライスのみ** — 各スライスの **ラベルを表示** チェックボックスで決まります。このチェックボックスがスライスエディターに現れるのはこのモードのときだけです（[[editor-desktop|スライスエディターの小技]] をご覧ください）。すべてのスライスは **ラベルを表示** がオフの状態で作成されるため、このモードに切り替えるとラベルのないホイールから始まります。名前を表示したい数個にチェックを入れてください。",
-        ["Radiata only ever **reads** Playnite's local database. Playnite does not need to be running."] =
-            "Radiata は Playnite のローカルデータベースを**読み取る**だけです。Playnite が起動している必要はありません。",
-        ["**Recover Controller** - the ↻ button beside the **Current Controller** name. This is a soft input reset for a wedged pad. If the pad stays silent afterwards, turn it off (hold its home button until the light goes out), turn it back on, and reconnect it — a controller whose input has frozen at the device only comes back from a power-cycle."] =
-            "**コントローラーを復旧** — **現在のコントローラー** の名前の横にある ↻ ボタンです。反応しなくなったコントローラーの入力をソフトリセットします。それでも反応がない場合は、コントローラーの電源を切り（ライトが消えるまでホームボタンを長押し）、再び電源を入れてから接続し直してください。デバイス側で入力が固まったコントローラーは、電源の入れ直しでしか復帰しません。",
-        ["**Battery** - beside the **Current Controller** heading, the same reading the wheel hub shows. PlayStation pads report a percentage (in 10% steps); Xbox-compatible pads only report four coarse levels. Nothing shows until the pad has reported a level."] =
-            "**バッテリー**: **現在のコントローラー** の見出しの横に、ホイールのハブと同じ残量が表示されます。PlayStation のコントローラーは 10 % 刻みの割合で報告し、Xbox 互換のコントローラーは 4 段階の大まかな水準しか報告しません。コントローラーが残量を報告するまでは何も表示されません。",
+        ["**Slices I Choose** - each slice's own **Show Label** checkbox decides, and it's the only mode in which that checkbox appears in the slice editor (see [[editor-desktop|Slice editor tricks]])."] =
+            "**選んだスライスのみ** — 各スライスの **ラベルを表示** チェックボックスで決まります。このチェックボックスがスライスエディターに現れるのはこのモードのときだけです（[[editor-desktop|スライスエディターの小技]] をご覧ください）。",
+        ["Radiata only ever **reads** Playnite's local database. Playnite does not need to be running. In fact it's usually better if it isn't."] =
+            "Radiata は Playnite のローカルデータベースを**読み取る**だけです。Playnite が起動している必要はありません。実際、起動していないほうがたいていは好都合です。",
+        ["**Recover Controller** - the ↻ button beside the **Current Controller** name. This is a soft input reset for a wedged pad. If the pad stays silent afterwards, turn it off (hold its home button until the light goes out), turn it back on, and reconnect it."] =
+            "**コントローラーを復旧** — **現在のコントローラー** の名前の横にある ↻ ボタンです。反応しなくなったコントローラーの入力をソフトリセットします。それでも反応がない場合は、コントローラーの電源を切り（ライトが消えるまでホームボタンを長押し）、再び電源を入れてから接続し直してください。",
+        ["**Battery** - beside the **Current Controller** heading. PlayStation pads report a percentage (in 10% steps); Xbox-compatible pads only report four coarse levels. Nothing shows until the pad has reported a level."] =
+            "**バッテリー**: **現在のコントローラー** の見出しの横に表示されます。PlayStation のコントローラーは 10 % 刻みの割合で報告し、Xbox 互換のコントローラーは 4 段階の大まかな水準しか報告しません。コントローラーが残量を報告するまでは何も表示されません。",
         ["**Restore Settings…** - replaces settings and art picks only after validation and a successful save, then restarts Radiata. Automatic recovery backups are encrypted for your Windows account; restore them through this command. Exported ZIPs contain readable settings and artwork, but protected credentials may need re-entry on another account or PC."] =
             "**設定を復元…** — 検証と保存の成功を確認してから設定とアート選択を置き換え、その後 Radiata を再起動します。自動の復旧バックアップは Windows アカウント向けに暗号化されています。このコマンドから復元してください。書き出した ZIP には読み取り可能な設定とアートが入っていますが、保護された認証情報は別のアカウントや PC では入力し直しが必要な場合があります。",
         ["**Wipe App Data and Reset…** - deletes everything in `%APPDATA%\\Radiata`, including automatic backups. Only backups saved outside that folder survive. Export a settings ZIP first if you want. Radiata restarts after a successful reset."] =

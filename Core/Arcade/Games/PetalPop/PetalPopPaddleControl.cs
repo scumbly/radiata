@@ -99,7 +99,10 @@ public sealed class PetalPopRailControl : IPetalPopPaddleControl
     {
         var d = PetalPopControls.Relieve(sx, sy);
         double blend = 1 - Math.Exp(-Math.Max(0.1, PetalPopTuning.RailAccelPerSec) * dt);
-        double top = Math.Min(PetalPopTuning.RailSpeed, speedCap);
+        // A stick pinned at its outer edge earns the boosted top speed; anything short of it keeps the base.
+        double raw = Math.Sqrt(sx * sx + sy * sy);
+        double railTop = PetalPopTuning.RailSpeed * (raw >= PetalPopTuning.RailBoostAt ? Math.Max(1, PetalPopTuning.RailBoost) : 1);
+        double top = Math.Min(railTop, speedCap);
         for (int i = 0; i < paddles.Length; i++)
         {
             var p = paddles[i];

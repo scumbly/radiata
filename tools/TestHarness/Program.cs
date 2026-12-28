@@ -63,7 +63,7 @@ internal static class Program
         if (groups.Contains("all"))
             groups = new[] { "config", "restore", "gamelib", "help", "art", "package", "textchat", "arcade", "sfx",
                              "narration", "glyphs", "update", "hidid", "triggers", "loc", "locregress", "passthru",
-                             "hygiene", "remediation", "steamconsent", "sentry", "workshop", "wheelsm", "churn", "stuckroot", "pairs" };
+                             "hygiene", "remediation", "steamconsent", "sentry", "workshop", "wheelsm", "churn", "stuckroot", "pairs", "unpackedhold" };
 
         foreach (var g in groups)
         {
@@ -111,6 +111,8 @@ internal static class Program
                 case "wheelsm": T_WheelStateMachine.Run(); break;
                 // The pad-count churn breaker's rule on an injected clock — pure Core, no pad, no timer.
                 case "churn": T_Churn.Run(); break;
+                // Held native files refuse deletion and still load — a scratch folder only.
+                case "unpackedhold": T_UnpackedHold.Run(); break;
                 // A childless Xbox composite root: settling, then stuck, on an injected clock — pure Core.
                 case "stuckroot": T_StuckRoot.Run(); break;
                 // Facts kept in two places (Run key, update-feed prefix, payload manifest, range clamps):

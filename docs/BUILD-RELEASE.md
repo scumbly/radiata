@@ -30,7 +30,8 @@ XAML or shared styles, run the smoke probe ([SETTINGS-UI.md](SETTINGS-UI.md)); t
 The installer is the only published artifact ([INSTALLER.md](INSTALLER.md)); `tools\build-installer.ps1 -Public`
 builds it. The publish target is single-file (`PublishSingleFile`, `IncludeNativeLibrariesForSelfExtract`,
 `EnableCompressionInSingleFile`) and applies only when a runtime identifier is set so a plain `dotnet build` stays multi-file for fast iteration. There is no trimming, because
-WPF is not trim-safe. Driver installers stay beside the executable, outside the single-file bundle, and the
+WPF is not trim-safe. The exe unpacks its native DLLs under `%TEMP%\.net\Radiata` at launch, and
+`Platform/UnpackedFileHold.cs` keeps them open so Windows' temp cleanup can't delete one before it is loaded. Driver installers stay beside the executable, outside the single-file bundle, and the
 helper is published self-contained in the `ArcadeHost\` subfolder.
 
 ```

@@ -25,9 +25,10 @@ internal static class KabloomPalette
     /// colour, so the side reads as the same material as the face's rim.</summary>
     public static readonly Brush PetalSide = B(0x00, 0x24, 0x33);
     /// <summary>The covered-petal colour sweep, centre to rim: honey over the middle of the crop, violet toward
-    /// its edge, clear between. Kept faint — it tints the petal art, it doesn't repaint it.</summary>
+    /// its edge, clear between. The honey is faint; the violet is stronger, so the crop's outer rings read
+    /// clearly purple while the art still shows through.</summary>
     public static readonly Color PetalTintCentre = Color.FromArgb(0x29, 0xFF, 0xE0, 0x50);
-    public static readonly Color PetalTintRim = Color.FromArgb(0x30, 0x8C, 0x5C, 0xE0);
+    public static readonly Color PetalTintRim = Color.FromArgb(0x60, 0x8C, 0x5C, 0xE0);
     public static readonly Brush Edge = B(0x00, 0x00, 0x00);
     /// <summary>The analog cursor: a small black dot with a pale ring so it survives a dark petal.</summary>
     public static readonly Brush PointerInk = B(0x0A, 0x0C, 0x14);

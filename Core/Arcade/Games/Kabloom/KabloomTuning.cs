@@ -22,13 +22,7 @@ public static class KabloomTuning
     /// <summary>How much wider the board's bottom edge is than its top, as a share of width: each row's x is scaled
     /// about the board's middle by 1 + this × its depth down the board (0 at the top, 1 at the bottom). A fixed
     /// perspective, so it stays under Reduce Motion.</summary>
-    public static double BoardKeystone = 0.08;
-    /// <summary>How far each edge of the board slides at full offset, in board radii: the bottom (near) edge
-    /// opposite the reticle's side, the top (far) edge toward it, rows between in proportion, the middle row still.
-    /// The edges move apart by twice this, so keep it small. The renderer drops it under Reduce Motion.</summary>
-    public static double BoardParallaxSlide = 0.02;
-    /// <summary>Time constant of the parallax offset's glide toward the reticle, in seconds.</summary>
-    public static double BoardParallaxSeconds = 0.25;
+    public static double BoardKeystone = 0.20;
 
 
     /// <summary>Laps per second the two focus sparks make around the selected cell. Keep it slow — this is

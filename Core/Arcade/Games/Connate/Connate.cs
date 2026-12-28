@@ -400,7 +400,7 @@ public sealed class Connate : IArcadeGame
         get
         {
             var radial = new ArcadePauseOption("radial", Loc.T(UiText.Arcade.RadialControls),
-                [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], RadialAiming ? 1 : 0);
+                [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], RadialAiming ? 1 : 0, IsToggle: true);
             if (_starts.Highest <= 1) return [radial];
             int[] offered = _starts.Offered();
             return [radial, new ArcadePauseOption(StartKey, Loc.T(UiText.Arcade.StartAtStage),

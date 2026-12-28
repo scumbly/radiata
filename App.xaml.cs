@@ -221,6 +221,7 @@ public partial class App : Application
 
     protected override void OnStartup(StartupEventArgs e)
     {
+        UnpackedFileHold.Engage();   // first: the watchdog and every other command-line mode need it too
         base.OnStartup(e);
 
         // Command-line modes (App.Cli.cs) are decided before the single-instance claim.
@@ -305,6 +306,7 @@ public partial class App : Application
 
         AppPaths.MigrateLegacyFolder();   // %APPDATA%\Capstan (or ControllerWheel) → Radiata (one-time, before config load)
         SetupFileTrace();                 // after migration (needs the final app-data dir), primary instance only
+        Trace.WriteLine($"[App] native files: {UnpackedFileHold.Summary}");
 
         // Ride-along watchdog: spawned once at startup (not lazily on first cloak) so it also covers a
         // kill inside Hide()'s persist-intent→driver-write window — the first cloak is minutes of code away

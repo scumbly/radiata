@@ -345,10 +345,12 @@ public sealed class Internode : IArcadeGame
         {
             var rows = new List<ArcadePauseOption>
             {
-                new("roll", Loc.T(UiText.Arcade.CameraRoll), [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], CameraRoll ? 1 : 0),
+                new("roll", Loc.T(UiText.Arcade.CameraRoll), [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], CameraRoll ? 1 : 0,
+                    IsToggle: true),
             };
             if (ArcadeDebug.PhraseTester)
-                rows.Add(new("tester", Loc.T(UiText.Arcade.PhraseTester), [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], TesterMode ? 1 : 0));
+                rows.Add(new("tester", Loc.T(UiText.Arcade.PhraseTester), [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], TesterMode ? 1 : 0,
+                             IsToggle: true));
             return rows;
         }
     }

@@ -23,7 +23,7 @@ internal sealed class KabloomRenderer : IArcadeRenderer
         dc.DrawEllipse(KabloomPalette.DiscGlow, null, c, fieldRadius * 0.72, fieldRadius * 0.72);
 
         BoardFrame(c, fieldRadius, k, out Point boardOrigin, out double scale);
-        SetParallax(k);
+        SetBoardRadius(k);
 
         // ── The level transition ──
         // One clock from the sim drives all three parts. The board pulls away on a single sine, so it returns
@@ -158,7 +158,7 @@ internal sealed class KabloomRenderer : IArcadeRenderer
     {
         if (game is not Kabloom k) return;
         BoardFrame(c, fieldRadius, k, out Point boardOrigin, out double scale);
-        SetParallax(k);
+        SetBoardRadius(k);
         DrawStruckBee(dc, c, fieldRadius, boardOrigin, scale, k);
         DrawOutcomeCard(dc, c, fieldRadius, k, ppd);
     }
@@ -773,12 +773,11 @@ internal sealed class KabloomRenderer : IArcadeRenderer
     {
         int count = k.Grid.Cells.Count;
         if (!ReferenceEquals(_pathGrid, k.Grid) || _pathOrigin != origin || _pathScale != scale
-            || _pathParallax != _parallax || _pathShape.Length != count)
+            || _pathShape.Length != count)
         {
             _pathGrid = k.Grid;
             _pathOrigin = origin;
             _pathScale = scale;
-            _pathParallax = _parallax;
             _pathShape = new Geometry[count];
             _pathOutline = new Vec2[count][];
             for (int i = 0; i < count; i++)
@@ -801,7 +800,6 @@ internal sealed class KabloomRenderer : IArcadeRenderer
     private static object? _pathGrid;
     private static Point _pathOrigin;
     private static double _pathScale = double.NaN;
-    private static double _pathParallax = double.NaN;
     private static Geometry[] _pathShape = [];
     private static Vec2[][] _pathOutline = [];
     private static int[] _pathTopDown = [];
@@ -1210,7 +1208,6 @@ internal sealed class KabloomRenderer : IArcadeRenderer
     private static object? _nectarGrid;
     private static Point _nectarOrigin;
     private static double _nectarScale = double.NaN;
-    private static double _nectarParallax = double.NaN;
     private static Geometry?[] _nectarShape = [];
     private static double[] _nectarTurn = [];
     private static Geometry?[] _nectarSide = [];
@@ -1297,12 +1294,11 @@ internal sealed class KabloomRenderer : IArcadeRenderer
     {
         int caps = game.Grid.CenterCaps.Count;
         if (!ReferenceEquals(_nectarGrid, game.Grid) || _nectarOrigin != origin
-            || _nectarScale != scale || _nectarParallax != _parallax || _nectarShape.Length != caps)
+            || _nectarScale != scale || _nectarShape.Length != caps)
         {
             _nectarGrid = game.Grid;
             _nectarOrigin = origin;
             _nectarScale = scale;
-            _nectarParallax = _parallax;
             _nectarShape = new Geometry?[caps];
             _nectarTurn = new double[caps];
             _nectarSide = new Geometry?[caps];
@@ -2189,37 +2185,24 @@ internal sealed class KabloomRenderer : IArcadeRenderer
         return geometry;
     }
 
-    // ── The board's perspective and parallax ──────────────────────────────────────────────────────────────
-    // The board reads as tilted away from the viewer with the camera following the reticle: each row's x is
-    // widened about the board's middle by a keystone that grows from 0 at the top edge to BoardKeystone at the
-    // bottom, and shifted by BoardParallaxSlide × the eased offset × (2 × depth − 1): the bottom (near) edge
-    // slides opposite the reticle's side, the top (far) edge the other way, and the middle row holds still, so
-    // the board turns about its middle as the camera follows. y is never changed, so top-down paint order is
-    // plain grid Y. It
-    // lives in Screen() so everything placed through it — petals, outlines, gems, bees, the reticle, numerals —
-    // moves together and stays registered. ⚠ Only grid → screen positions are warped: every thickness (tile
-    // sides, gem walls, LiftTransform, Raised) is a screen-space vertical offset applied AFTER Screen(), so
-    // depth stays straight down the screen. Don't route a lift through this mapping.
-    //
-    // The offset is quantised so a settled board is a cache hit on both per-board caches (_pathParallax,
-    // _nectarParallax) and only the glide rebuilds them. Reduce Motion drops the slide and keeps the keystone,
-    // which is a fixed perspective. Set per frame by SetParallax (Draw and DrawOverBezel).
-    private const double ParallaxStep = 0.005;
-    private static double _parallax;
+    // ── The board's perspective ───────────────────────────────────────────────────────────────────────────
+    // The board reads as tilted away from the viewer: each row's x is widened about the board's middle by a
+    // keystone that grows from 0 at the top edge to BoardKeystone at the bottom. y is never changed, so top-down
+    // paint order is plain grid Y. It lives in Screen() so everything placed through it — petals, outlines,
+    // gems, bees, the reticle, numerals — warps together and stays registered. ⚠ Only grid → screen positions
+    // are warped: every thickness (tile sides, gem walls, LiftTransform, Raised) is a screen-space vertical
+    // offset applied AFTER Screen(), so depth stays straight down the screen. Don't route a lift through this
+    // mapping. The keystone is fixed for a grid, so the per-board caches need no key beyond the grid itself.
     private static double _boardRadius = 1;
 
-    private static void SetParallax(Kabloom k)
-    {
-        _boardRadius = Math.Max(1e-6, k.Grid.Radius);
-        double offset = MotionPolicy.Reduce ? 0 : Math.Round(k.BoardParallax / ParallaxStep) * ParallaxStep;
-        _parallax = Math.Abs(offset) < 1e-9 ? 0 : offset;
-    }
+    /// <summary>Records the grid radius the keystone is measured against. Called per frame by Draw and
+    /// DrawOverBezel before anything goes through <see cref="Screen"/>.</summary>
+    private static void SetBoardRadius(Kabloom k) => _boardRadius = Math.Max(1e-6, k.Grid.Radius);
 
     private static Point Screen(Vec2 p, Point origin, double scale)
     {
         double depth = Math.Clamp((p.Y / _boardRadius + 1) / 2, 0, 1);
-        double x = (p.X * (1 + KabloomTuning.BoardKeystone * depth)
-                    - KabloomTuning.BoardParallaxSlide * _parallax * (2 * depth - 1) * _boardRadius) * scale;
+        double x = p.X * (1 + KabloomTuning.BoardKeystone * depth) * scale;
         return new Point(origin.X + x, origin.Y + p.Y * scale);
     }
 

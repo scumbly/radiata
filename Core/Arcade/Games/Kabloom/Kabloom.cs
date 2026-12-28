@@ -45,10 +45,6 @@ public sealed class Kabloom : IArcadeGame
     /// it.</summary>
     public double PointerX { get; private set; }
     public double PointerY { get; private set; }
-    /// <summary>The reticle's horizontal offset from the board's middle as a share of the board radius (-1..1),
-    /// eased each step. It drives the board's parallax slide; presentation only, never serialized, and held still
-    /// with the sim.</summary>
-    public double BoardParallax { get; private set; }
     public double ActionPulse { get; private set; }
     /// <summary>1 the moment a freed gem is counted, falling to 0 over <see cref="KabloomTuning.DiamondPulseSeconds"/>:
     /// the score plate's gem bulges with it as it takes the stone in. Presentation only, held still with the sim.</summary>
@@ -324,8 +320,6 @@ public sealed class Kabloom : IArcadeGame
         PresentationTime += dt;
         ActionPulse = Math.Max(0, ActionPulse - dt * 4.5);
         DiamondPulse = Math.Max(0, DiamondPulse - dt / Math.Max(0.01, KabloomTuning.DiamondPulseSeconds));
-        double parallaxTarget = Math.Clamp(PointerX / Math.Max(1e-6, Grid.Radius), -1, 1);
-        BoardParallax += (parallaxTarget - BoardParallax) * (1 - Math.Exp(-dt / Math.Max(0.01, KabloomTuning.BoardParallaxSeconds)));
         UpdateCollectibles();
         if (!_beeDepartCued && _hitBeeCell >= 0 && PresentationTime >= _hitBeeStart) { _beeDepartCued = true; _cues |= Cue.BeeDeparts; }
         if (Phase is Stage.Failed or Stage.CampaignComplete && !PresentationActive)
@@ -921,7 +915,6 @@ public sealed class Kabloom : IArcadeGame
             AcceptedSolve = null;
             Generation = null;
             ResetPresentationState(settleExisting: true);
-            BoardParallax = 0;
             DiamondPulse = 0;
             snap.Diamonds.CopyTo(_diamondCounted, 0);
 

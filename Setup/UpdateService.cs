@@ -82,7 +82,22 @@ internal static class UpdateService
 
     /// <summary>The newest feed entry known to be newer than this build, or null. Feeds the Settings
     /// tab's persistent "version available" line and the prompt window.</summary>
-    public static UpdateFeed? Available { get; private set; }
+    public static UpdateFeed? Available
+    {
+        get => _available;
+        private set
+        {
+            if (ReferenceEquals(_available, value)) return;
+            _available = value;
+            AvailableChanged?.Invoke();
+        }
+    }
+    private static UpdateFeed? _available;
+
+    /// <summary>Raised when <see cref="Available"/> changes, on whatever thread the check finished on, so an
+    /// open Settings tab can relabel its button without being reopened. Subscribers marshal to their own
+    /// thread and unsubscribe when unloaded; this is a static event.</summary>
+    public static event Action? AvailableChanged;
 
     private static HttpClient? _http;
     // Every call site passes its own CancellationToken, and for the download that token is the only

@@ -371,7 +371,8 @@ internal sealed class ArcadeControl : FrameworkElement
                     ? o with { Selected = Math.Clamp(_browseChoice, 0, o.Choices.Length - 1) } : o).ToList();
             if (_game is null || !ArcadeMusic.HasBed(_game.Id)) return own;
             var row = new ArcadePauseOption(MusicKey, Loc.T(UiText.Arcade.Music),
-                                            [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], _musicOn ? 1 : 0);
+                                            [Loc.T(UiText.Arcade.Off), Loc.T(UiText.Arcade.On)], _musicOn ? 1 : 0,
+                                            IsToggle: true);
             return [.. own, row];
         }
     }
@@ -1465,9 +1466,8 @@ internal sealed class ArcadeControl : FrameworkElement
         {
             bool on = i == _pauseIndex;
             Brush ink = on ? ArcadeChrome.Ink : ArcadeChrome.InkDim;
-            string text = i < fixedRows.Length
-                ? FixedRowLabel(fixedRows[i])
-                : OptionRowText(options[i - fixedRows.Length]);
+            ArcadePauseOption? option = i < fixedRows.Length ? null : options[i - fixedRows.Length];
+            string text = option is null ? FixedRowLabel(fixedRows[i]) : OptionRowText(option);
             // The cursor is a filled bar behind the row rather than a caret beside it — at couch distance a
             // small marker beside text is the first thing that stops being visible.
             if (on)
@@ -1475,7 +1475,10 @@ internal sealed class ArcadeControl : FrameworkElement
                 var bar = new Rect(c.X - field * 0.72, y - rowSize * 0.30, field * 1.44, rowSize * 1.60);
                 dc.DrawRoundedRectangle(ArcadeChrome.Panel, null, bar, rowSize * 0.42, rowSize * 0.42);
             }
-            ArcadeChrome.DrawCentered(dc, text, rowSize, ink, c.X, y, ppd, field * 1.5);
+            if (option is { IsToggle: true })
+                DrawToggleRow(dc, option.Label, option.Selected == 1, rowSize, ink, c.X, y, ppd);
+            else
+                ArcadeChrome.DrawCentered(dc, text, rowSize, ink, c.X, y, ppd, field * 1.5);
             y += gap;
         }
 
@@ -1493,10 +1496,57 @@ internal sealed class ArcadeControl : FrameworkElement
         int sel = Math.Clamp(option.Selected, 0, last);
         string left  = sel > 0    ? "‹ " : "  ";
         string right = sel < last ? " ›" : "  ";
-        // An action row leads with the ✕ glyph: ✕ starts it, where on every other row it only cycles.
-        string lead = option.StartsOnConfirm ? $"{ControllerButtons.Text(PadButton.Cross)} " : "";
-        return $"{lead}{option.Label}   {left}{option.Choices[sel]}{right}";
+        // ⚠ No ✕ glyph leading an action row: the footer's ✕ CHOOSE already says what ✕ does.
+        return $"{option.Label}   {left}{option.Choices[sel]}{right}";
     }
+
+    /// <summary>A toggle row (<see cref="ArcadePauseOption.IsToggle"/>): its label, then a checkbox ticked when the
+    /// option is on, the pair centred on <paramref name="cx"/> the way a text row is.</summary>
+    private static void DrawToggleRow(DrawingContext dc, string label, bool isOn, double size, Brush ink,
+                                      double cx, double top, double ppd)
+    {
+        var ft = ArcadeChrome.Text(label, size, ink, ppd, TextAlignment.Left);
+        Rect glyphs = ft.BuildGeometry(new Point()).Bounds;
+        double textW = glyphs.IsEmpty ? ft.Width : glyphs.Width;
+        double box = size * 0.92, gap = size * 0.75;
+        double x = cx - (textW + gap + box) / 2;
+        dc.DrawText(ft, new Point(x - (glyphs.IsEmpty ? 0 : glyphs.X), top));
+        // Centred on the capitals' ink, so the box sits level with the label rather than with its layout box.
+        double mid = glyphs.IsEmpty ? top + ft.Height / 2 : top + glyphs.Y + glyphs.Height / 2;
+        var r = new Rect(x + textW + gap, mid - box / 2, box, box);
+        dc.DrawRoundedRectangle(null, TogglePen(ink, size * 0.10), r, box * 0.18, box * 0.18);
+        if (isOn) dc.DrawGeometry(null, TogglePen(ink, size * 0.14), Tick(r));
+    }
+
+    /// <summary>The checkbox's tick inside <paramref name="r"/>. ⚠ Cached per placement, like
+    /// <see cref="DrawArrowhead"/>: the pause menu redraws every frame it is open.</summary>
+    private static Geometry Tick(Rect r)
+    {
+        var key = (Math.Round(r.X, 1), Math.Round(r.Y, 1), Math.Round(r.Width, 1));
+        if (TickCache.TryGetValue(key, out var hit)) return hit;
+        if (TickCache.Count >= 16) TickCache.Clear();
+        var fig = new PathFigure { StartPoint = new Point(r.X + r.Width * 0.22, r.Y + r.Height * 0.53), IsClosed = false };
+        fig.Segments.Add(new LineSegment(new Point(r.X + r.Width * 0.43, r.Y + r.Height * 0.74), true));
+        fig.Segments.Add(new LineSegment(new Point(r.X + r.Width * 0.79, r.Y + r.Height * 0.28), true));
+        var geo = new PathGeometry();
+        geo.Figures.Add(fig);
+        geo.Freeze();
+        return TickCache[key] = geo;
+    }
+    private static readonly Dictionary<(double, double, double), PathGeometry> TickCache = new();
+
+    /// <summary>A round-capped pen in <paramref name="ink"/>, cached frozen per (brush, quarter-pixel width).</summary>
+    private static Pen TogglePen(Brush ink, double width)
+    {
+        var key = (ink, (int)Math.Round(Math.Max(0.25, width) * 4));
+        if (TogglePens.TryGetValue(key, out var hit)) return hit;
+        if (TogglePens.Count >= 16) TogglePens.Clear();
+        var pen = new Pen(ink, key.Item2 / 4.0)
+            { LineJoin = PenLineJoin.Round, StartLineCap = PenLineCap.Round, EndLineCap = PenLineCap.Round };
+        pen.Freeze();
+        return TogglePens[key] = pen;
+    }
+    private static readonly Dictionary<(Brush, int), Pen> TogglePens = new();
 
     /// <summary>The confirm prompt, INSTEAD of the menu rows rather than over them.
     ///

@@ -99,6 +99,9 @@ public static class PetalPopTuning
     /// <summary>Rail model: top slide speed along the rail, and how fast the paddle reaches it.</summary>
     public static double RailSpeed = 2.52;
     public static double RailAccelPerSec = 28;
+    /// <summary>Rail model: raw stick magnitude at or past which the top speed is multiplied by <see cref="RailBoost"/>.</summary>
+    public static double RailBoostAt = 0.95;
+    public static double RailBoost = 1.6;
 
     // ── Ball ──────────────────────────────────────────────────────────────────
     // Speed ramps on the overall level ordinal (4 + 5 + 6 + 7 + 8 = 30 levels across the run).

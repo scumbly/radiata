@@ -1,4 +1,4 @@
-﻿namespace ControllerWheel;
+namespace ControllerWheel;
 
 /// <summary>Block kinds for help-topic bodies. The WPF renderer (HelpEditorControl) and the CONTROLS.md
 /// exporter both consume these, so authored content renders in-app and generates the doc.</summary>
@@ -69,7 +69,7 @@ public static class HelpContent
         new("intro", "Welcome", "What is Radiata?",
             "intro welcome about purpose design overview couch overlay start here",
             [
-                P("Radiata is a powerful radial menu for gaming controllers. Launch a game, join the Discord call, swap to headphones, start your stream, all from a controller."),
+                P("Radiata is a powerful radial menu for gaming controllers."),
                 // Phrased chord-last so it stays grammatical whether {invoke} resolves to one chord or to
                 // the plural "your chosen chords" ("**X** opens a wheel" doesn't).
                 Live("Try it now: open a wheel with **{invoke}**."),
@@ -99,11 +99,9 @@ public static class HelpContent
                 B("Installs **for your user account only**, into `%LOCALAPPDATA%\\Programs\\Radiata`. It never touches other accounts on the PC."),
                 B("Adds a **Start menu** shortcut, and on a **first** install sets Radiata to **start with Windows**. You can turn that off in the tray menu or **Settings ▸ Advanced**."),
                 B("Nothing sneaky or malicious comes with Radiata. Radiata is GPLv3 free software."),
-                B("Installing over an existing copy is an **upgrade in place**. Your wheels, settings and game art are left alone."),
                 H("Driver prompts (UAC prompts)"),
                 B("Leave **Install drivers (recommended)** selected and approve any necessary Windows prompts that follow. **ViGEmBus** and **HidHide** are the open-source drivers that keep duplicate controller input out of the game. See [[input-isolation|Input isolation]]."),
                 B("**Declining is safe.** Radiata still works; games just also see your controller while a wheel is open, which is annoying. Install them later any time from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**."),
-                B("The drivers are shared system components other tools may also use, so if you uninstall Radiata, removing the drivers as well is optional."),
                 H("First run"),
                 B("Setup opens by itself and walks you through the drivers, a controller check, the look, cover art, and a set of starter wheels. Re-run it any time from **Settings ▸ Advanced ▸ Troubleshooting ▸ Run First-Run Setup…** - see [[system-actions|System tools]]."),
                 B("Radiata then lives in the **system tray**. Click the icon for Settings or right-click for the tray menu. Then start at [[opening-a-wheel|Opening a wheel]]."),
@@ -117,13 +115,13 @@ public static class HelpContent
             "summon invoke trigger chord fn bumper touchpad swipe hold toggle swap sides activation flip left right",
             [
                 Live("Your current setting: open a wheel with **{invoke}**."),
-                B("Set your own chords (button combos that open a wheel) in [[triggers|Settings ▸ Customize ▸ Triggers]]."),
+                B("Set your own button combos in [[triggers|Settings ▸ Customize ▸ Triggers]]."),
                 B("Hold the bumper/trigger; the second button is a **tap** that brings the wheel up."),
                 B("**Fn / L4/R4 and squeeze chords** (Bumper+Trigger, +Home, +Select/Start) - the hand you squeeze opens the **opposite** wheel, so the free hand aims (R1+R2 → Left; L1+L2 → Right). For Select/Start, either button works."),
                 B("**L3/R3** and **D-Pad L/R** - the clicked stick or the direction determines which wheel; either bumper/trigger is the hold."),
                 B("**Touchpad swipe** - in from the left edge → Left wheel, right edge → Right."),
                 B("**Swap left/right** ([[accessibility|Accessibility setting]]) reverses all of these."),
-                B("**Flip mid-gesture:** while holding a chord, tap the opposite bumper or trigger to switch to the other wheel without having to re-input the entire chord."),
+                B("**Flip mid-gesture:** while holding a chord, tap the opposite bumper or trigger to switch to the other wheel."),
                 B("**Activation** is **Hold** (up while held; release fires) or **Toggle** (trigger opens; **{cross} confirms, {circle} cancels**; re-trigger dismisses) - set it in [[accessibility|Accessibility]]. Touchpad swipe is always toggle-style."),
                 B("**Either** analog stick aims, but it's easiest if you use the hand that's not holding the shoulder button. **Wheel ignores opposite stick** ([[accessibility|Accessibility setting]]) narrows it to one stick per wheel.", 1),
             ]),
@@ -135,9 +133,9 @@ public static class HelpContent
                 B("**Release while centered** (stick in the deadzone) **cancels**."),
                 H("Center hub"),
                 B("Arming a **toggle** slice (mic/volume mute, HDR, process toggle) shows its **current state** before you fire, e.g. `Mute Mic / Unmuted`. After firing, the hub shows the new state."),
-                B("A slice that still **needs configuring** (such as a voice-join with no URL) arms as **\"Configure in Settings\"**. Choosing it takes you to the configuration screen or the setup wizard it needs."),
+                B("A slice that needs configuring takes you to the correct config screen or setup wizard."),
                 H("Hold-to-confirm slices"),
-                B("Slices with **Hold to confirm** are protected from accidental triggering, which is useful for Sleep, Power Down, etc. Hold the stick on them (0.8 s) and they'll activate. You can set this on any slice in the Settings wheel editors."),
+                B("Slices with **Hold to confirm** are protected from accidental triggering, which is useful for Sleep, Power Down, etc. You can set this on any slice in the Settings wheel editors."),
             ]),
 
         new("wheel-open-extras", "Getting Around", "While a wheel is open",
@@ -156,13 +154,13 @@ public static class HelpContent
         new("edit-mode", "Editing Wheels", "Edit mode (in-wheel, controller-only)",
             "edit stick click move add delete reorder undo redo picker installed game full capacity 12 limit thickness",
             [
-                B("**Start editing a wheel:** with a wheel open, **click either stick** (L3/R3). The wheel centers and stays up after you release the trigger."),
+                B("**Start editing a wheel:** with a wheel open, **click either stick** (L3/R3)."),
                 B("**Use either stick**. While you're editing, non-logo slices always show their labels regardless of the [[show-labels|Label setting]]."),
                 B("**Wheel ignores opposite stick** ([[accessibility|Accessibility setting]]) can override this.", 1),
                 B("**Move:** **{cross}** picks up the selected slice; aim at a target slot and **{cross}** drops it."),
                 Fig("edit-move", " **D-Pad 🡄 🡆** will nudge a slice one spot left or right."),
                 B("**Remove:** **hold {square}** on a slice until it disappears. Removing the **last** slice disables that wheel; see [[empty-wheel|Single-wheel mode]]."),
-                B("**Add:** **{triangle}** opens the category→type **Add picker** ({cross} drills in, {circle} backs out). **Installed Game** opens the [[game-grid|Game Grid]] to pick a game, then returns to edit carrying the slice. Other types drop a slice immediately; free-text types (raw URL / keypress) land as placeholders you finish in Settings."),
+                B("**Add:** **{triangle}** opens the category→type **Add picker** ({cross} drills in, {circle} backs out). **Installed Game** opens the [[game-grid|Game Grid]] to pick a game, then returns to edit carrying the slice. Other types drop a slice immediately."),
                 B("A wheel holds up to **12** slices."),
                 B("**Undo / Redo:** **L1 / R1**. You can undo/redo multiple steps while you remain in Edit mode."),
                 B("**Exit + save:** **{circle}**, click the stick again, or press an **Fn** / **L4/R4** button."),
@@ -171,10 +169,9 @@ public static class HelpContent
         new("empty-wheel", "Editing Wheels", "Single-wheel mode",
             "empty disabled free gesture resurrect rebuild",
             [
-                B("**Want only one wheel?** Delete every slice off the other one. A wheel with **no slices is disabled**. That side's chord stays fully usable in the game. Remove slices from Settings, or in [[edit-mode|edit mode]] with **hold {square}** until the last one is gone."),
+                B("Delete every slice on a wheel to disable it. That side's chord stays fully usable in the game. Remove slices from Settings, or in [[edit-mode|edit mode]] with **hold {square}** until the last one is gone."),
                 Fig("single-wheel", "Emptying one wheel turns its side off: the chord that used to open it passes through to the game untouched."),
                 B("To bring it back: **invoke it (hold the gesture) and click the aiming stick (L3/R3)**. The wheel opens centered, straight into the Add picker. (Toggle-style gestures have no hold, so they allow the stick click for a few seconds after the invoke.)"),
-                B("If you accidentally empty **both** wheels, Settings opens so you can rebuild one or both of them."),
             ]),
 
         // Sits beside empty-wheel deliberately: both are about what a wheel's slice count does to its
@@ -203,7 +200,7 @@ public static class HelpContent
                 B("**Drop your own image onto the preview well** to give any slice custom artwork. It needs a **transparent background**, so a logo-style PNG is best. Something like a screenshot or a photo with no transparency would be a solid block so it's rejected. The file is **copied** into Radiata's art cache, so moving the original later won't blank the slice."),
                 B("When you choose a game, Radiata fetches its transparent **logo** automatically. The **↻ button** restores that logo (downloading it if needed), and the **🡄 🡆** buttons cycle every logo already downloaded for that game. **Requires [[integrations|SteamGridDB]] to be configured.**"),
                 B("**Choosing a different icon drops the original game logo**. A slice's logo is independent of the [[cover-art|Game Grid's]]."),
-                B("**Everything auto-saves** - adds, removals, reorders, and edits to an existing slice (**Revert** undoes an in-progress edit). **A new slice created in Settings is not saved until you click Save Slice**. Entering **Ctrl+S** forces a save at any point."),
+                B("**A new slice created in Settings is not saved until you click Save Slice**. Entering **Ctrl+S** forces a save at any point."),
                 B("**A slice's action type locks once you Save it.** To change it, delete the slice and add a new one."),
             ]),
 
@@ -211,7 +208,7 @@ public static class HelpContent
         new("game-grid", "Game Grid", "Game Grid basics",
             "game grid browser launch navigate filter storefront chips footer add wheel pick mode installed assign favorite",
             [
-                P("The Game Grid is a controller-scrollable view of every installed game across your storefronts, sorted **most-recently-launched first**, favorites pinned on top. The button controls are spelled out along the bottom of the grid."),
+                P("The Game Grid is a controller-scrollable view of every installed game across your storefronts, sorted **most-recently-launched first**, favorites pinned on top."),
                 B("**D-Pad / arrow keys** or the **left stick** move the selection."),
                 B("**{cross} / Enter** or a mouse double-click - launch the selected game. **{circle} / Esc** - close the grid."),
                 B("**{triangle}** - **favorite** the selected game. Favorites sit in their own row of larger tiles at the top of every view. Press again to un-favorite."),
@@ -228,7 +225,6 @@ public static class HelpContent
                 B("**Select** (Create/Share) - **cycle the selected game's cover** and save it. Your choices will cycle through default, then up to 10 top-rated SteamGridDB covers, then 5 flat colors if you just want the logo on a clean background."),
                 B("**Start** (Options/Menu) - **cycle the logo overlay** and save it: default logo → up to 2 SteamGridDB alternates → **off** (raw cover) → wrap. A game with no logo art uses its centered title text."),
                 Tip("Covers come from [[integrations|SteamGridDB]] - add a free API key in **Settings ▸ Advanced ▸ Integrations** for portrait covers and logos across every storefront. This is the best option. However, without SteamGridDB, you still get Steam's own art, [[playnite|Playnite]]'s covers, and the flat colors."),
-                B("**Art is fetched once and kept on disk**, so the grid opens instantly and offline after that. A big library fills in over the first few seconds of browsing. Reopen the grid and the stragglers should be there."),
                 B("**A game with no art found is re-checked every couple of weeks** on its own, since art gets added over time. To recheck now, use **Retry Missing Game Art** ([[game-grid-options|Advanced ▸ Game Grid]])."),
             ]),
 
@@ -254,7 +250,7 @@ public static class HelpContent
             "arcade game games minigame mini-game kabloom connate petal pop twist breakout paddle brick pentagon square hexagon octagon smash win minesweeper merge bee flower bomb picker play waiting loading queue lobby kill time score",
             [
                 P("An **Arcade** slice opens a game right in the wheel, in an overlaid window you can quickly slide left or right to keep an eye on what's underneath. Pop it open to play a quick round without alt-tabbing out of your main game, while you wait on a patch to install, a lobby to fill up, or a loading screen to finish."),
-                B("**Arcade Launcher** opens the whole arcade. Each game is a cabinet on a round carousel with a live screenshot of where it was left. **Left/right** on the stick or D-Pad swings the next cabinet to the front, **{cross}** plays it. It **picks up where you left off** - straight back into the game you were last playing, or at the cabinets if that's where you closed it. Each game can also be directly-launched by adding a slice for it."),
+                B("**Arcade Launcher** opens the whole arcade. Each game is a cabinet on a round carousel with a live screenshot of where it was left. **Left/right** on the stick or D-Pad chooses, **{cross}** plays it. It **picks up where you left off** - straight back into the game you were last playing, or at the cabinets if that's where you closed it. Each game can also be directly-launched by adding a slice for it."),
                 B("**A wheel with the Arcade Launcher and nothing else** skips the wheel and goes straight to the Arcade Launcher - see [[arcade-direct-launch|Arcade direct-launch]]."),
                 B("**{circle} always backs you out**. One press closes a menu or help card, the next steps out of the game: back to the **Arcade Launcher** when that's how you got in, otherwise straight out. **The game freezes exactly as you left it**, so you can come back later and carry on. Each game stores its own state and scoreboard."),
                 B("**{cross}** acts, **{square}** is each game's second action, and the **left stick** aims. The **D-Pad** drives the menus. **{triangle} explains the game you're in**, and **START pauses** with **Resume**, **How to play**, **Reset**, and that game's own settings."),
@@ -264,7 +260,7 @@ public static class HelpContent
                       () => ReleaseGates.InternodeOffered),
                 Gated(B("**Each game has its own page** - [[arcade-kabloom|Kabloom]], [[arcade-connate|Connate]] and [[arcade-petalpop|Petalpop]]."),
                       () => !ReleaseGates.InternodeOffered),
-                Warn("Over a game, the arcade only plays while your controller is **isolated** from it. Otherwise a card explains why and offers **hold {triangle} to play anyway**. Passthru Mode will mean no Arcade games can be played while you're in another game. See [[input-isolation|Input isolation]]."),
+                Warn("Over a game, the arcade only plays while your controller is **isolated** from it. Passthru Mode will mean no Arcade games can be played while you're in another game. See [[input-isolation|Input isolation]]."),
                 Gated(B("**You can write your own games** and drop them in - see [[custom-arcade-games|Custom Arcade games]]."),
                       () => ReleaseGates.ArcadePackagesOffered),
             ]),
@@ -278,21 +274,18 @@ public static class HelpContent
         new("arcade-kabloom", "Actions", "Arcade: Kabloom",
             "kabloom arcade minesweeper petal petals flower tile disc bee flag mark question mark cursor reveal solvable no guessing guess solver proof certified baked stacked gem diamond level campaign",
             [
-                B("**Kabloom**: Minesweeper logic on a Floret Pentagonal Tiled field of flower petals. Move the cursor with the stick or d-pad. **{cross}** reveals a tile, **{square}** flags where you think there's a bee (or multiple bees, on later levels). Press **{square}** again to increase the flag count, or hold it for a question mark flag. Remaining bees are shown at the bottom of the screen. At the center of each floret is a nectar gem, collected when all the petals around it are cleared, which adds to your total score. Every board is solvable with no forced guesses."),
-                B("**More about \"no forced guesses\":** Boards 1-10 are generated on the fly and validated by the Solver before play. Every board from level 11 up is baked ahead of time and certified by a complete solver before it ships. Individual petal tiles can hold up to three bees on the later levels. The solver plays the board from every zero-clue petal you could open on. It runs the human patterns first (saturation, subset difference, overlap bounds, chained constraints) and when those run dry it groups the unknown petals that share the same set of clues into boxes, enumerates every way the remaining bees can be spread over each connected group of boxes, and folds in the total bee count so the petals no clue touches get reasoned about too. A level ships only when the certified start-points cover the whole crop, so the first petal you open is always one the proof began from, ensuring every possible start guarantees a solvable board. "),
+                B("**Kabloom**: Similar to a certain game where you Sweep Mines, but on a field of flower petals. ([Floret Pentagonal Tiled](https://polytope.miraheze.org/wiki/Floret_pentagonal_tiling), for my fellow nerds.) Move the cursor with the stick or d-pad. **{cross}** reveals a tile, **{square}** flags where you think there's a bee (or multiple bees, on later levels). Press **{square}** again to increase the flag count, or hold it for a question mark flag. Remaining bees are shown at the bottom of the screen. At the center of each floret is a nectar gem, collected when all the petals around it are cleared, which adds to your total score. Every board is solvable with no forced guesses."),
+                B("**More about \"no forced guesses\":** Boards 1-10 are generated on the fly and validated by the Solver before play. Every board from level 11 up is baked ahead of time and certified by a complete solver before it ships. Individual petal tiles can hold up to three bees on the later levels. The solver plays the board from every zero-clue petal you could open on. It runs the human patterns first (saturation, subset difference, overlap bounds, chained constraints) and when those run dry it groups the unknown petals that share the same set of clues into boxes, enumerates every way the remaining bees can be spread over each connected group of boxes, and folds in the total bee count so the petals no clue touches get reasoned about too. The first petal you open is always one the proof began from, ensuring every possible start guarantees a solvable board. "),
                 B("Part of the [[arcade|Arcade]]."),
             ]),
 
         new("arcade-connate", "Actions", "Arcade: Connate",
             "connate arcade merge merging numbers number cluster pile rim ring colors colours families bomb charge fire slam hold orb doubling garbage junk block break sweep shot clock timer deadline combo stage stages unlock unlocked start starting pause menu board clear boss crystal new best",
             [
-                B("**Connate**: Your craft rides the rim around a cluster of orbs and garbage blocks. Shoot orbs to merge the numbers before the pile grows past the inner ring. Tap **{cross}** to fire your held number into the cluster. Hold it for half a second, until a ring flashes at the orb, then release for a hard slam that shoves the pile; holding longer adds nothing. Star and Star-Gap pieces merge to make orbs of 3, and matching numbers from 3 up combines their values. Only **matching colors** merge, although mixed-color orbs can be created by matching stars and gaps of opposite colors; these merge with either color or with other mixed-color orbs. Combos charge up a bomb you can fire. Bomb high-value orbs to collect them to your score. If the pile stays pressed past the inner ring for too long, your run ends."),
+                B("**Connate**: Shoot orbs to merge the numbers before the pile grows past the inner ring. Tap **{cross}** to fire your held number into the cluster. Hold it for half a second, until a ring flashes at the orb, then release for a hard slam. Star and Star-Gap pieces merge to make orbs of 3, and matching numbers from 3 up combines their values. Only **matching colors** merge, although mixed-color orbs can be created by matching stars and gaps of opposite colors; these merge with either color or with other mixed-color orbs. Combos charge up a bomb you can fire. Bomb high-value orbs to collect them to your score. If the pile stays pressed past the inner ring for too long, your run ends."),
                 B("**Garbage**: blocks of junk join the cluster as the run goes on, and they never merge. A merge that touches one breaks it, and breaking garbage counts toward your combo. A bomb that hits an orb sweeps away all of it at once."),
-                B("**The shot clock**: wait too long and the orb in your craft fires itself. A sweep closes around it through the final stretch of the countdown. Keep **{cross}** held with a full charge when the clock runs out and that shot is a slam."),
                 B("**Stages**: the pace follows your score, up to stage 20. Each time your collected total crosses a stage line (100, 250, 450, and on up to 10,000), the shot clock gets shorter, garbage arrives sooner, and a bomb takes more combo charge to fill, up to a cap. The current stage is shown under the score, and a banner announces each new one. Passing your best score partway through a run shouts NEW BEST."),
-                B("**Unlocked starts**: the first time a run reaches stage 5, 10, 15 or 20, that start is unlocked quietly, with no card. Once anything above stage 1 is unlocked, the pause menu shows **START AT STAGE** after RADIAL CONTROLS, cycling 1 and each start you have unlocked. Choosing a stage begins a new run there (if one is in progress you are asked first, as with Reset) with exactly that stage's score and pace, and that score counts toward your best. Reset and **AGAIN** always start at stage 1."),
-                B("**Earned bombs wait for your shot**: a bomb you earn does not replace the orb in your craft. It loads after that orb has fired, flies in from the charge meter, and the next orb waits behind it. The preview beside the score shows a bomb while one is waiting."),
-                B("**Clearing the board**: empty the field of every orb and garbage block and a boss block drops in. You earn one more bomb (three in all at most), the orb in your craft shatters into a bomb, and only bombs can fire until the block is broken. The shot clock, garbage and stage changes all wait. Each bomb that hits pays a share of your score so far and cracks the block, and the last one breaks it. Play resumes with your next orb and a fresh garbage block, and any stage you earned is announced then."),
+                B("**Unlocked starts**: the first time a run reaches stage 5, 10, 15 or 20, that start is unlocked."),
                 B("Part of the [[arcade|Arcade]]."),
             ]),
 
@@ -329,7 +322,7 @@ public static class HelpContent
                 B("Arming the slice shows **On** or **Off** in the hub, so you can check which mode you're in without changing it."),
                 B("The switch is instant and stays put until you flip it back, but the game sees a controller swap at that moment. **Flip it before launching the game** for best results."),
                 B("**A wired Xbox pad stays an Xbox pad.** If your physical controller is an Xbox pad on USB, or a USB wireless dongle, the game always gets a virtual Xbox pad and DualShock Mode cannot change it."),
-                Warn("This requires installing the isolation drivers. There's no virtual pad to switch without them, and firing the slice puts up an on-screen notice saying so. In [[passthru-mode|Passthru Mode]] the game reads your real controller, so the mode has nothing to change. See [[input-isolation|Input isolation]]."),
+                Warn("This requires installing the isolation drivers. In [[passthru-mode|Passthru Mode]] the game reads your real controller, so the mode has nothing to change. See [[input-isolation|Input isolation]]."),
             ]),
 
         new("switch-audio", "Actions", "Switch Audio Output",
@@ -348,7 +341,7 @@ public static class HelpContent
                 B("**Web URLs** - `https://twitch.tv/yourchannel` opens in your default browser."),
                 B("**App deep links** - `steam://open/bigpicture`, `discord://discord.com/channels/…`, `com.epicgames.launcher://apps/…`, `spotify:playlist:…` - anything an installed app registers a protocol for."),
                 B("**Windows pages** - `ms-settings:display` opens that Settings page."),
-                B("The value must be a complete, absolute URI. A bare `twitch.tv/...` won't launch - include the `https://`."),
+                B("The value must be a complete, absolute URI. For example a bare `twitch.tv/...` URL won't open without the `https://`."),
                 Tip("Game-launch URIs (`steam://rungameid/…`) work here too, but the **Installed Game** slice type builds them for you, which is easier."),
             ]),
 
@@ -364,14 +357,13 @@ public static class HelpContent
                 Fig("key-combo-anatomy", "In a combo, the last name is the key that actually gets pressed and everything before it is a modifier held down around it."),
                 B("**Modifiers:** `Ctrl`, `Alt`, `Shift`, `Win`."),
                 B("**Keys:** letters and digits; `F1`-`F12`; `Enter`, `Esc`, `Tab`, `Space`, `Backspace`, `Del`, `Insert`; `Home`, `End`, `PgUp`, `PgDn`; the arrows `Up` `Down` `Left` `Right`; `PrintScreen`, `Pause`; `Backtick` and `Slash`; and the **media keys** `VolUp`, `VolDown`, `Mute`, `PlayPause`, `Next`, `Prev`, `Stop` - media keys work on their own, no modifier needed."),
-                B("The combo is sent as real keystrokes. One thing can block it: an app running **as administrator** won't accept keystrokes from Radiata. This is a Windows limitation."),
+                B("The combo is sent as real keystrokes. Note that an app running **as administrator** won't accept keystrokes from Radiata."),
             ]),
 
         new("discord-setup", "Actions", "Discord voice-channel setup",
             "discord credentials client id secret oauth voice join leave mute deafen keybind",
             [
-                P("**Launch Discord** works out of the box. **Join/Leave Voice Channel**, **Deafen** and **Mute Me** talk to Discord directly, so those three need your own free Discord application credentials. Until they exist the slice editor shows a **Configure Discord Integration** button, and the same wizard sits in **Settings ▸ Advanced**; firing one of those slices from the wheel opens it too, rather than doing nothing."),
-                P("**Deafen** and **Mute Me** toggle Discord's own switches - the same ones the headphone and microphone buttons at the bottom-left of Discord flip - and they work while a game has focus. No keybind to set up, and the game never sees a keystroke."),
+                P("**Launch Discord** works out of the box. **Join/Leave Voice Channel**, **Deafen** and **Mute Me** talk to Discord directly, so those three need your own free Discord application credentials. Until they exist the slice editor shows a **Configure Discord Integration** button. You can also open it from **Settings ▸ Advanced**."),
                 P("To get the **channel link**: in Discord, right-click the voice channel → **Copy Link**, and paste it into the slice's **Discord URL** field (Radiata normalizes it to the `discord://` form)."),
                 Tip("Discord must be running. These slices talk to the Discord app on your PC, not to Discord's website. "),
             ]),
@@ -380,8 +372,8 @@ public static class HelpContent
         new("steam-xbox-voice", "Actions", "Steam voice chat",
             "steam chat friends voice mic mute push to talk hotkey open limits deafen join leave",
             [
-                P("The **Steam Chat** group does everything Steam allows a third-party app to do, which is less than Discord allows. Discord provides a local control channel that Radiata's Join/Leave slice uses; **Steam provides none**. What you can do:"),
-                B("**Open Steam Chat** - opens Steam's **Friends & Chat** window. Join a group's voice channel from there. Steam gives another app no way to join, leave or switch voice channels, and has no mute-incoming-voice control at all."),
+                P("The **Steam Chat** group does everything Steam allows us to do, which is a lot less than Discord, unfortunately. Discord provides a local control channel that Radiata's Join/Leave slice uses; **Steam provides none**. What you can do:"),
+                B("**Open Steam Chat** - opens Steam's **Friends & Chat** window. Join a group's voice channel from there."),
                 B("**Mic Mute** - in the group, and the same slice as System ▸ Audio. It mutes your **Windows microphone**, which is what Steam transmits from, so the others can't hear you. Every other app loses the mic as well, since Steam exposes no app-scoped mute. Live Muted/Unmuted state shows in the hub."),
                 Tip("For full voice control from a slice - join, leave, mute, deafen - Discord remains the best-supported option; see [[discord-setup|Discord voice-channel setup]]."),
             ]),
@@ -391,7 +383,7 @@ public static class HelpContent
             [
                 P("**OBS Studio** ([obsproject.com](https://obsproject.com)) is the free, open-source program that dominates the Twitch and YouTube streaming space, and also allows you to record the screen. It builds a broadcast out of **scenes** - named layouts of game capture, camera, mic and overlays - that you switch between while live."),
                 P("**OBS Studio** slices - Toggle Streaming, Toggle Recording, Save Replay Buffer, Switch Scene…, Toggle Source Mute… - drive OBS over the **obs-websocket** protocol."),
-                B("**One-time setup:** in OBS, **Tools ▸ WebSocket Server Settings** ▸ enable the server, then copy its **port** (default `4455`) and **password** into **Settings ▸ Advanced ▸ Integrations ▸ Configure OBS Integration…**. It's one shared setting, and **Test** confirms the connection on the spot. Until it's set up, OBS slices arm as **\"Configure in Settings\"**, and an OBS slice's editor offers the same setup pane."),
+                B("**One-time setup:** in OBS, **Tools ▸ WebSocket Server Settings** ▸ enable the server, then copy its **port** (default `4455`) and **password** into **Settings ▸ Advanced ▸ Integrations ▸ Configure OBS Integration…**. It's one shared setting, and **Test** confirms the connection on the spot."),
                 B("**Scene** and **audio-source** names on the slice must match OBS exactly."),
                 B("**What's supported:** **OBS Studio 28 or later** (the WebSocket server is built in) and **OBS 27 or earlier with the obs-websocket 5.x plugin**. Forks that speak the same protocol (**StreamElements OBS.Live**, for one) work identically. **Streamlabs Desktop does NOT** - it's a different app without obs-websocket."),
             ]),
@@ -417,7 +409,7 @@ public static class HelpContent
             "volume mixer balance dpad left right game chat discord music spotify browser desktop song track app session advanced mic microphone input alt-tab task switcher window",
             [
                 P("**While a wheel is open, D-Pad 🡄 🡆** does one of four things. Pick in the **Settings ▸ Customize ▸ D-Pad 🡄 🡆** section:"),
-                B("**Cycles Windows** (default) - steps through the Alt-Tab switcher, one window per press. The switcher stays up while the wheel is open and lands on the highlighted window when the wheel closes."),
+                B("**Cycles Windows** (default) - steps through the Alt-Tab switcher, one window per press."),
                 B("**Cycles Desktops** - switches Windows virtual desktops, the same as **Win+Ctrl+🡄 🡆**."),
                 B("**Skips Songs** - the same track-skip keys as the Audio slices; each skip flashes a ⏮ / ⏭ icon in the hub."),
                 B("**Mic Volume** - turns your default mic up and down in 5% steps, holding to repeat, and un-mutes it on the way up. The level shows in the hub with a **microphone** icon."),
@@ -428,14 +420,14 @@ public static class HelpContent
         new("supported-controllers", "Controllers & Isolation", "Supported controllers",
             "dualsense edge dualshock ds4 xbox xinput bluetooth usb bleed through shared input",
             [
-                B("**Sony family** (DualSense Edge, DualSense, DualShock 4) over Bluetooth or USB: good support with clean input isolation. The **Edge's Fn buttons** are the reference trigger. Haptic triggers and touchpad will not be seen by games due to driver limitations unless you are in Passthru Mode."),
+                B("**Sony family** (DualSense Edge, DualSense, DualShock 4) over Bluetooth or USB: good support with clean input isolation. The **Edge's Fn buttons** are the ideal inputs for Radiata. Haptic triggers and touchpad will not be seen by games due to driver limitations unless you are in Passthru Mode."),
                 B("**Third-party Xbox-style pads over Bluetooth** - most present as a DualShock 4 over BT, so they get the full isolation path too."),
-                B("**Pads with extra paddles or buttons** (e.g. **8BitDo Ultimate 2C**) - over **Bluetooth** the extra **L4/R4** buttons are read directly, so you can pick them in [[triggers|Settings ▸ Customize ▸ Triggers]] to summon a wheel on their own, or paired with a second button if you also use them in games. They're offered, not assumed: the default stays the standard bumper chord. Over **USB** the extra buttons are invisible to Radiata, except as mapped by the controller's own drivers. So connect over Bluetooth if you want native L4/R4 support, or map them deliberately."),
+                B("**Pads with extra paddles or buttons** (e.g. **8BitDo Ultimate 2C**) - over **Bluetooth** the extra **L4/R4** buttons are read directly, so you can pick them in [[triggers|Settings ▸ Customize ▸ Triggers]] to summon a wheel on their own, or paired with a second button if you also use them in games. Over **USB** the extra buttons are invisible to Radiata, except as mapped by the controller's own drivers. So connect over Bluetooth if you want native L4/R4 support, or map them deliberately."),
                 Tip("**If you've remapped L4 or R4 on the pad itself** (holding L4/R4 + a button + the mapping key), that paddle now sends the button you assigned and Radiata can no longer see it - so it stops opening wheels. Clear the remap on the pad to get it back, or pick a chord in [[triggers|Settings ▸ Customize ▸ Triggers]] instead."),
                 B("**Xbox pads over USB or wireless dongle (XInput)** - isolated with the same cloak, presenting a virtual **Xbox 360** pad to the game. If a pad can't be cloaked for any reason, Radiata falls back automatically to **shared-input mode**: the wheel still works, but the game also sees your input while a wheel is up."),
                 B("**Genuine Xbox pads over Bluetooth** - isolated too, with an extra safeguard. Before presenting the stand-in pad, Radiata has a separate helper process **observe** that games really can't see the physical pad any more. If that check can't pass - or can't run - it falls back to shared-input mode instead of guessing, so a hidden pad with no stand-in won't leave you without a working controller."),
-                B("**Two or more Xbox pads plugged in at once** - isolation switches off and both pads keep working in shared-input mode, since cloaking would make a second player's controller disappear. Unplug the second pad and isolation comes back on its own."),
-                Tip("Isolation needs the drivers (ViGEm + HidHide). Without them every pad runs in shared-input mode (e.g. \"bleed-thru\"). Install from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**. Not sure which mode you're in? Hover the tray icon - see [[input-isolation|Input isolation]]."),
+                B("**Two or more Xbox pads plugged in at once** - isolation switches off and both pads keep working in shared-input mode, since cloaking would make a second player's controller disappear."),
+                Tip("Isolation needs the drivers (ViGEm + HidHide). Without them every pad runs in shared-input mode (e.g. \"bleed-thru\"). Install from **Settings ▸ Advanced ▸ Troubleshooting ▸ Install/Repair Drivers**. See [[input-isolation|Input isolation]]."),
             ]),
 
         new("input-isolation", "Controllers & Isolation", "Input isolation (what the drivers do)",
@@ -443,7 +435,7 @@ public static class HelpContent
             [
                 P("With the optional isolation drivers installed, Radiata gives games a **virtual controller** - a DualShock 4 for Sony pads, an Xbox 360 pad for Xbox pads or in Xbox Mode - and **cloaks the physical pad** (HidHide) so the game can't see it twice. That's when capture succeeds. Other remappers, existing device access and unsupported input paths can all sabotage full isolation, and without the drivers games keep seeing your controller while a wheel is up. This is how you get bleed-thru."),
                 Fig("isolation-modes", "With successful isolation, the game reads the virtual pad; in Passthru Mode or with no drivers installed, the game reads your controller directly and Radiata simply watches alongside it."),
-                B("**Which mode am I actually in? Hover the tray icon.** It reads **\"Radiata - isolated\"**, or names the reason it isn't (no drivers, Passthru Mode, a pad that can't be cloaked). When capture drops to shared-input mode you also get an on-screen notice."),
+                B("Hovering over the tray icon will show which mode you're in. It reads **\"Radiata - isolated\"**, or names the reason it isn't (no drivers, Passthru Mode, a pad that can't be cloaked). When capture drops to shared-input mode you also get an on-screen notice."),
                 B("Isolation forwards sticks, triggers, D-Pad and standard buttons. Sony touchpad, gyro, speaker/mic, adaptive triggers, haptics and rumble are not forwarded. Captured Xbox input supports standard two-motor rumble, but not Share or impulse-trigger motors. [[passthru-mode|Passthru Mode]] or quitting requests removal of Radiata's capture; games may need to reconnect or restart, and other remappers can still affect native features."),
                 H("Input latency"),
                 B("**Sony pads and Xbox pads over Bluetooth** - **imperceptible**. Reports are passed straight through as they arrive."),
@@ -457,7 +449,7 @@ public static class HelpContent
         new("passthru-mode", "Controllers & Isolation", "Set Passthru Mode (Bypass Input Isolation)",
             "passthru mode passthrough safe mode bypass input isolation controller interception anticheat valorant vanguard eac battleye exceptions per game automatic capture",
             [
-                P("Some competitive titles with kernel anticheat (Valorant, Call of Duty, Fortnite, Rainbow Six Siege) could theoretically react to emulated or hidden devices. **Passthru Mode** bypasses [[input-isolation|input isolation]] entirely: Radiata removes its virtual pad and requests release of its own controller blocks. Other tools may still hide or remap the controller. The wheel still works; the trade-off is that input reaches the game while a wheel is open, which is what \"bleed-through\" or \"double input\" means. Don't confuse it with disabling the **wheels** - that keeps the virtual pad in place and only stops summons. Passthru Mode removes the virtual pad altogether."),
+                P("Some competitive titles with kernel anticheat (Valorant, Fortnite, etc) could theoretically react to emulated or hidden devices. **Passthru Mode** bypasses [[input-isolation|input isolation]] entirely. Other tools may still hide or remap the controller. The wheel still works; the trade-off is that input reaches the game while a wheel is open, which is what \"bleed-through\" or \"double input\" means. Don't confuse it with disabling the **wheels** - that keeps the virtual pad in place and only stops summons. Passthru Mode removes the virtual pad altogether."),
                 B("**Global toggle:** the tray's checkable **Passthru Mode** item, or the checkbox on **Settings ▸ Passthru Mode**. The tab appears only when the isolation drivers are installed."),
                 B("**Automatic per-game:** add a game to the **Always use Passthru Mode for** list - from the installed-games dropdown, or **Add Application…** for a specific .exe. Radiata enters Passthru Mode while it runs and restores capture on exit; the tray shows \"(auto: <game>)\"."),
                 B("Each entry engages **While Running** (recommended - anticheat watches from launch) or **While Frontmost** (only while the game's window is focused)."),
@@ -652,7 +644,7 @@ public static class HelpContent
         new("triggers", "Tray & Settings", "Triggers (summon chords)",
             "triggers chord builder hold tap add another trigger remove row fn bumper trigger touchpad swipe select start l3 r3 dpad combined summon invoke gesture customize",
             [
-                P("**Settings ▸ Customize ▸ Triggers** is the chord builder: which controller gestures summon a wheel. Each row is one live chord - a **button** (Fn or L4/R4 / Bumper / Trigger / Touchpad) paired with how it's **combined** (Trigger, Home, L3/R3, Select/Start, D-Pad L/R, or a touchpad edge-swipe). The options adapt to the detected pad: **Fn** appears for a DualSense Edge, **L4/R4** for a pad with extra buttons on Bluetooth, and **Touchpad** only for pads that have one. Those dedicated buttons need no second button - they open a wheel on their own."),
+                P("**Settings ▸ Customize ▸ Triggers** is the chord builder: which controller gestures summon a wheel. The options adapt to the detected pad: **Fn** appears for a DualSense Edge, **L4/R4** for a pad with extra buttons on Bluetooth, and **Touchpad** only for pads that have one. Those dedicated buttons need no second button."),
                 B("**+ Add Another Trigger** appends a row; a row's **✕** removes it. Every row stays live at once - up to **three** - and the set is remembered **per controller type**, so an Edge and an Xbox pad each keep their own chords."),
                 B("How each chord behaves (hold + tap, which wheel it opens, Hold vs Toggle) is in [[opening-a-wheel|Opening a wheel]]; the both-sides version of a chord toggles the wheels on and off, see [[wheel-open-extras|While a wheel is open]]."),
                 Live("Your current setting: open a wheel with **{invoke}**."),
@@ -661,12 +653,12 @@ public static class HelpContent
         new("accessibility", "Tray & Settings", "Accessibility (Settings ▸ Advanced)",
             "accessibility wheels toggle on off swap left right both sticks either stick one stick ignores opposite stick sidedness aim drift always show hub battery reduce motion confetti fade parallax animation effects still narration speak speech spoken screen reader narrator voice volume system-wide windows narrator settings onboarding blind low vision",
             [
-                P("The **Accessibility** section gathers six checkboxes, in **Settings ▸ Advanced**. The same set is offered during first-run setup from the **Accessibility…** button on the Look step:"),
-                B("Two of them are **indented under the box that ticks them**: turning on **Wheels toggle on/off** also ticks **Swap left/right**, and turning on **Reduce motion** also ticks **Always show hub**, because each pair works best together. Both children stay yours to tick or clear on their own, and once you set one by hand it stops following its parent."),
+                P("The **Accessibility** section gathers six checkboxes, in **Settings ▸ Advanced**. The same set is offered during first-run setup:"),
+                B("Turning on **Wheels toggle on/off** also ticks **Swap left/right**, and turning on **Reduce motion** also ticks **Always show hub**, because each pair works best together."),
                 B("**Wheel ignores opposite stick** - normally **either** thumbstick aims (whichever you tilt further), and either stick's click opens [[edit-mode|edit mode]]. This option has each wheel listen to **one** stick only: the free hand's under Hold, the wheel's own side under Toggle. "),
                 B("**Wheels toggle on/off** and **Swap left/right** - whether an invoked wheel stays up until you dismiss it, and which wheel each hand opens (see [[opening-a-wheel|Opening a wheel]])."),
                 B("**Reduce motion** - stops decorative movement everywhere. No confetti or sparks, no parallax, no zooming or drifting; wheels fade in in place, edit-mode rearranging is instant, and every hold-to-confirm effect becomes the same steady progress arc. Some Arcade features are automatically disabled. Progress meters, selection highlights and state readouts all stay. This setting respects Windows' own **Animation effects** switch as well."),
-                B("**Always show hub** - off (the default), the wheel's centre hub appears only when it has something to show. On, the hub is always drawn and also shows the controller battery: a steadier centre to read. **Reduce motion** assumes you want this checked as well, but you can set them independently too."),
+                B("**Always show hub** - off (the default), the wheel's center hub appears only when it has something to show. On, the hub is always drawn and also shows the controller battery: a steadier center to read. **Reduce motion** assumes you want this checked as well, but you can set them independently too."),
                 B("**Narration** - speaks what you're doing aloud: which wheel opened, the slice you arm and its current state, hold-to-confirm progress, what a fire actually did, volume levels as you scrub, edit-mode moves, and Game Grid browsing. It works alongside a screen reader."),
                 B("**Narration covers the wheel and the Game Grid only** - the overlay surfaces a screen reader can't see. Settings, first-run setup and every other ordinary window are **Windows Narrator's** job, so run Narrator alongside Radiata if you want those read too. Ticking **Narration** offers a button to turn Narrator on; and if Narrator is running when you first set Radiata up, Narration starts on by itself.", 1),
             ]),
@@ -680,7 +672,7 @@ public static class HelpContent
                 B("**Icons, not Logos** (the default) - only slices showing one of Radiata's built-in icons are labelled. A slice carrying artwork (a game logo, cover art, or a PNG you added) goes unlabelled, assuming the artwork includes or replaces the name."),
                 B("**All Slices** - every slice is labelled, artwork ones included."),
                 B("**No Slices** - no slice is labelled."),
-                B("**Slices I Choose** - each slice's own **Show Label** checkbox decides, and it's the only mode in which that checkbox appears in the slice editor (see [[editor-desktop|Slice editor tricks]]). Every slice is created with **Show Label** unchecked, so switching to this mode starts you from an unlabelled wheel: check the few slices you want named."),
+                B("**Slices I Choose** - each slice's own **Show Label** checkbox decides, and it's the only mode in which that checkbox appears in the slice editor (see [[editor-desktop|Slice editor tricks]])."),
                 B("**Editing a wheel is exempt:** in edit mode and its Add picker, non-logo slices always show their labels whatever this is set to."),
                 Tip("The setting lives in **Settings ▸ Customize**, directly under the **D-Pad 🡄 🡆** selector, and applies **live** - bring up a wheel to see it."),
             ]),
@@ -702,7 +694,7 @@ public static class HelpContent
                 P("Radiata works fully **without** it, scanning your storefronts directly. Playnite is an optional enhancement:"),
                 B("**More games found** - Radiata reads Playnite's library, so emulated and manually-added games a raw storefront scan misses can appear in the Game Grid."),
                 B("**Curated cover art** - Playnite's own covers become an art source, with a **Prefer Playnite covers** toggle (Advanced ▸ Game Grid) to favor them over SteamGridDB."),
-                B("Radiata only ever **reads** Playnite's local database. Playnite does not need to be running."),
+                B("Radiata only ever **reads** Playnite's local database. Playnite does not need to be running. In fact it's usually better if it isn't."),
                 Tip("Not installed? **Install Playnite…** in Advanced ▸ Integrations opens its download page. Set up your libraries in Playnite and Radiata picks them up automatically."),
             ]),
 
@@ -710,15 +702,14 @@ public static class HelpContent
             "run first run setup onboarding wizard reset starter slices customize recommended install repair drivers recover controller setup email log hid diagnostics quit exit backup restore reset wipe zip factory defaults undo clean install always show hub practice reduce motion check for updates automatic update skip version",
             [
                 P("**Settings ▸ Advanced ▸ System** holds the update controls, the **Start with Windows** toggle, the **Troubleshooting** dropdown, and **Quit Radiata**:"),
-                B("**Recover Controller** - the ↻ button beside the **Current Controller** name. This is a soft input reset for a wedged pad. If the pad stays silent afterwards, turn it off (hold its home button until the light goes out), turn it back on, and reconnect it — a controller whose input has frozen at the device only comes back from a power-cycle."),
-                B("**Battery** - beside the **Current Controller** heading, the same reading the wheel hub shows. PlayStation pads report a percentage (in 10% steps); Xbox-compatible pads only report four coarse levels. Nothing shows until the pad has reported a level."),
+                B("**Recover Controller** - the ↻ button beside the **Current Controller** name. This is a soft input reset for a wedged pad. If the pad stays silent afterwards, turn it off (hold its home button until the light goes out), turn it back on, and reconnect it."),
+                B("**Battery** - beside the **Current Controller** heading. PlayStation pads report a percentage (in 10% steps); Xbox-compatible pads only report four coarse levels. Nothing shows until the pad has reported a level."),
                 B("**Quit Radiata** - releases its virtual controller and requests removal of the HidHide blocks Radiata owns. Another tool's blocks remain; see [[hidhide-troubleshooting|HidHide troubleshooting]] if the pad stays hidden."),
                 H("The Troubleshooting dropdown"),
                 B("**Run First-Run Setup…** - re-runs the setup wizard (controller check, drivers, look, cover art, starter wheels). Your customized wheels are never overwritten without asking."),
                 B("**Install/Repair Drivers…** - installs or repairs the isolation drivers (ViGEmBus + HidHide). Fixes most isolation problems, and shows a result log."),
                 B("**HID Diagnostics…** - a live view of the raw controller reports Radiata reads. Useful when support asks what your pad is actually sending."),
                 B("**Email Log to Developer…** - saves a diagnostic ZIP to your Desktop and opens an addressed email. Review the ZIP before attaching and sending it: logs can include device identifiers, account names in file paths, and application or game names. Radiata does not automatically send the attachment."),
-                B("**Back Up Settings…** and **Restore Settings…** sit lower in the same dropdown, and the **resets** below them - all described under Backup & reset."),
                 H("Backup & reset"),
                 B("**Back Up Settings…** - saves everything that makes Radiata yours (wheels, colors, settings, and your Game Grid cover/logo picks) to a .zip in `Documents\\Radiata Backups`."),
                 B("**Restore Settings…** - replaces settings and art picks only after validation and a successful save, then restarts Radiata. Automatic recovery backups are encrypted for your Windows account; restore them through this command. Exported ZIPs contain readable settings and artwork, but protected credentials may need re-entry on another account or PC."),
@@ -726,8 +717,8 @@ public static class HelpContent
                 B("**Wipe App Data and Reset…** - deletes everything in `%APPDATA%\\Radiata`, including automatic backups. Only backups saved outside that folder survive. Export a settings ZIP first if you want. Radiata restarts after a successful reset."),
                 B("**Uninstall Radiata…** - removes the startup entry, the HidHide registration, and Radiata's own files, with OFF-by-default opt-ins for the shared drivers and your settings. Anything else in Radiata's folder is left alone."),
                 H("Updates"),
-                B("**Check for Updates** - asks `getradiata.app/update` for a newer version right now. When one is found the button becomes **Install Update** and opens the update prompt."),
-                B("**Automatic** - the checkbox beside the button: when on, the same check runs at startup and once a day. Found updates announce themselves with an on-screen notice (click it to open the update) and a line in this tab; a version you choose to **skip** stops announcing itself, though the line here still shows it. **Skip This Version** is offered only after you have pressed **Later** on that version once."),
+                B("**Check for Updates** - asks `getradiata.app/update` for a newer version right now. When one is found the update prompt opens at once, and the button becomes **Install Update** to reopen it later."),
+                B("**Automatic**: when on, the same check runs at startup and once a day. A version you choose to **skip** stops announcing itself, though the line here still shows it. **Skip This Version** is offered only after you have pressed **Later** on that version once."),
                 Warn("Resets can't be undone - **back up first**."),
                 Tip("The game-art buttons live in their own **Game Grid** section - see [[game-grid-options|Game Grid options]]."),
             ]),
@@ -787,7 +778,7 @@ public static class HelpContent
         new("controller-tool-conflicts", "Troubleshooting", "reWASD, DS4Windows & other controller tools",
             "rewasd ds4windows dsx inputmapper steam input joytokey antimicrox x360ce vjoy hidhide hidguardian scptoolkit remapper conflict virtual controller duplicate xbox slot autodetect",
             [
-                P("Two tools can read one pad and produce two outputs, or one can hide the pad from the other. Start with one active remapper for that controller. Coexistence depends on versions, hiding rules, transport and game."),
+                P("Two tools can read one pad and produce two outputs, or one can hide the pad from the other. Start with one active remapper for that controller."),
                 H("reWASD"),
                 B("Turn **Remap OFF** for the affected device or group and pause **Autodetect** for the test. Closing the main window does not necessarily stop mappings. Check the tray agent and confirm its virtual output is gone before retesting. See [reWASD Tray Agent](https://help.rewasd.com/interface/tray-agent.html)."),
                 B("reWASD has its own virtual-device and hiding settings. Repairing ViGEmBus or adding Radiata to HidHide cannot fix every reWASD visibility rule. Record which devices remain visible; consult [reWASD troubleshooting](https://help.rewasd.com/faq/troubleshooting.html) for its own errors."),
@@ -796,7 +787,7 @@ public static class HelpContent
                 B("If the setup uses HidHide, physical-device blocks can remain after the remapper exits. Check Radiata's access using [[hidhide-troubleshooting|HidHide troubleshooting]]. Radiata does not take ownership of another tool's existing blocks, so quitting Radiata does not clear them."),
                 H("Other sources of input"),
                 B("**JoyToKey, AntiMicroX, macros and hardware profiles** can emit keyboard or mouse events alongside gamepad input. Neutralizing Radiata's virtual pad does not neutralize those events. Disable the mapping or controller [[turbo-mode|Turbo mode]] for the test."),
-                B("**x360ce, vJoy-based tools, streaming clients and vendor utilities** can add controllers or translation layers. Check Steam Remote Play, Sunshine/Moonlight, Parsec and controller software when relevant. End only unused sessions; a remote player's virtual controller may be their only input."),
+                B("**x360ce, vJoy-based tools, streaming clients and vendor utilities** can add controllers or translation layers. Check Steam Remote Play, Sunshine/Moonlight, Parsec and controller software when relevant."),
                 B("**Old HidGuardian or ScpToolkit installations** can leave filtering or replacement drivers behind. Use the original project's removal guidance or support; do not delete arbitrary HID devices, Bluetooth drivers or registry filters. HidHide and HidGuardian are different components."),
                 B("**Wrong player or no spare Xbox slot?** XInput exposes four slots, which may include virtual pads. Temporarily stop unused virtual outputs and reconnect in the intended order. If Radiata reports uncertainty about its own output, wait for reconnection or quit and reopen Radiata; reinstalling drivers is not the first fix."),
                 Tip("If another remapper is essential, test it with Radiata in [[passthru-mode|Passthru Mode]] first. That avoids a second Radiata stand-in, but it does not promise isolation or preservation of native controller features through the other tool."),
@@ -842,7 +833,7 @@ public static class HelpContent
             [
                 B("**Run games Borderless Windowed**, not exclusive fullscreen. Exclusive fullscreen bypasses the compositor Radiata draws through. The setting is in most games' display options, and the performance difference on Windows 10/11 is negligible."),
                 B("Radiata draws on the **primary display only** - on a multi-monitor rig, make your gaming display the Windows primary (Settings ▸ System ▸ Display)."),
-                B("Windows-secured screens (UAC prompts, the lock screen) can never be drawn over. That's a Windows limitation, and nothing can work around it."),
+                B("Windows-secured screens (UAC prompts, the lock screen) can never be drawn over."),
             ]),
 
         new("steam-conflicts", "Troubleshooting", "Steam Input & Steam quirks",
@@ -851,7 +842,7 @@ public static class HelpContent
                 P("Steam Input can translate a controller into gamepad, keyboard or mouse input. Another mapping layer can change prompts and bindings or create duplicate actions. Test per game before changing global settings."),
                 B("**Wrong buttons or duplicate actions?** With the game closed, open its **Steam Library ▸ Properties ▸ Controller** and try **Disable Steam Input** in the per-game override. Relaunch and compare; restore the previous setting if the game or remote setup needs Steam Input. Global options are under **Steam ▸ Settings ▸ Controller**, with names that vary by Steam version."),
                 B("**No input with Steam Input disabled?** The game may not support Radiata's virtual DualShock controller. For a Sony pad, try [[controller-mode|Xbox Mode]] before launching, or restore Steam Input. That's a game compatibility choice, not necessarily a driver failure."),
-                B("**Double input despite a successful cloak?** Steam may have opened the physical controller before Radiata hid it. Save and close Steam games before fully exiting Steam, then start Radiata and let capture settle before reopening Steam. Reconnecting the pad can also release stale handles. Follow any controller-unblock notice; closing Steam's window alone may leave it running."),
+                B("**Double input despite a successful cloak?** Steam may have opened the physical controller before Radiata hid it. Save and close Steam games before fully exiting Steam, then start Radiata and let capture settle before reopening Steam. Reconnecting the pad can also release stale handles. Closing Steam's window alone may leave it running in the tray."),
                 B("**Desktop keys or mouse movement?** Check Steam's **Desktop Layout** and **Guide Button Chord** layout as well as the game's layout. These can emit input outside the game. See [[controller-conflict-checklist|Controller conflict checklist]] for a controlled comparison."),
                 Tip("**Steam Remote Play may rely on Steam Input.** Keep a local fallback before changing its input path. Valve explains the translation layer in [Steam Input gamepad emulation](https://partner.steamgames.com/doc/features/steam_controller/steam_input_gamepad_emulation_bestpractices)."),
                 B("**Windows Magnifier opens by itself?** That's Steam's *Guide Button Chord* layout (Guide + face button), not Radiata - and powering a pad off by holding the PS button can leave that layout latched. One clean Guide press-and-release clears it; disable it under Steam ▸ Settings ▸ Controller ▸ Non-Game Controller Layouts ▸ Guide Button Chord layout."),

@@ -88,6 +88,8 @@ public partial class SystemEditorControl : UserControl
         InitLanguagePicker();
         RefreshDiscordButton();
         RefreshObsButton();
+        Loaded   += (_, _) => { UpdateService.AvailableChanged += OnUpdateAvailableChanged; OnUpdateAvailableChanged(); };
+        Unloaded += (_, _) => UpdateService.AvailableChanged -= OnUpdateAvailableChanged;
         _mirror = new MirroredFields()
             .Add("language",             c => c.Language,             () => _language,
                  (c, v) => c with { Language = v })
@@ -320,6 +322,11 @@ public partial class SystemEditorControl : UserControl
     // ── Updates section ─────────────────────────────────────────────────────────
     private bool _updateCheckRunning;
 
+    /// <summary>The automatic check found (or lost) an update while this tab is open. A manual check in
+    /// flight relabels the button itself when it finishes.</summary>
+    private void OnUpdateAvailableChanged() =>
+        Dispatcher.BeginInvoke(() => { if (!_updateCheckRunning) RefreshUpdateAvailability(); });
+
     /// <summary>While the checker knows of a newer version (found automatically or by the button,
     /// skipped or not — Settings stays truthful; the skip only silences the balloon), the check button
     /// becomes "Install Update" and the grey line under it names the full version.</summary>
@@ -338,10 +345,10 @@ public partial class SystemEditorControl : UserControl
         }
     }
 
-    /// <summary>Manual check: bypasses the skip list by contract and reports its result inline
-    /// (up to date / version available / check failed) — the automatic check's silent-failure rule
-    /// applies to the background path only. With an update already known, the button is
-    /// "Install Update" and opens the prompt instead.</summary>
+    /// <summary>Manual check: bypasses the skip list by contract. Up to date and check failed are reported
+    /// inline; a found update opens the update prompt at once. The automatic check's silent-failure and
+    /// click-to-open rules apply to the background path only. With an update already known, the button is
+    /// "Install Update" and opens the prompt directly.</summary>
     private async void CheckUpdatesBtn_Click(object sender, RoutedEventArgs e)
     {
         if (UpdateService.Available is not null) { UpdateService.OpenPromptWindow(); return; }
@@ -367,6 +374,7 @@ public partial class SystemEditorControl : UserControl
                 break;
         }
         RefreshUpdateAvailability();
+        if (status == UpdateCheckStatus.UpdateAvailable) UpdateService.OpenPromptWindow();
     }
 
     private void ShowUpdateResult(string text, bool failed)
